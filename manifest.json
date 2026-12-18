@@ -1,0 +1,16 @@
+{
+  "name": "GP Ampel – Gesundheits- & Belastungs-Coach",
+  "short_name": "GP Ampel",
+  "description": "Ampel für den Wiedereinstieg nach Infekten, Belastungskorridor und Trainingstagebuch. Daten bleiben lokal im Browser.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "lang": "de",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

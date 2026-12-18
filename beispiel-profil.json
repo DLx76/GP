@@ -1,0 +1,93 @@
+{
+  "name": "Mein Profil",
+  "saeulen": {
+    "hfv": {
+      "rotUnter": 30,
+      "gelbBis": 34,
+      "normMin": 35,
+      "normMax": 45,
+      "gelbAb": 35,
+      "gruenAb": 38,
+      "akutBis": 25
+    },
+    "bb": {
+      "rotBis": 50,
+      "gelbBis": 59,
+      "normMin": 60,
+      "normMax": 85,
+      "gelbAb": 60,
+      "gruenAb": 70,
+      "abendMinWarn": 7,
+      "schwerBis": 30
+    },
+    "rhr": {
+      "rotAb": 66,
+      "gelbAb": 64,
+      "normMin": 56,
+      "normMax": 63,
+      "gruenBis": 63
+    },
+    "stress": {
+      "rotAb": 40,
+      "gelbAb": 35,
+      "normMin": 25,
+      "normMax": 35,
+      "gruenBis": 33
+    },
+    "sleep": {
+      "rotBis": 65,
+      "gelbBis": 72,
+      "normMin": 75,
+      "normMax": 85
+    }
+  },
+  "disziplinen": {
+    "gehen": {
+      "hfWarn": 105,
+      "tempoMin": 5,
+      "refHf": 95,
+      "refTempo": 5.5
+    },
+    "schwimmen": {
+      "hfZiel": 125,
+      "hfGrenz": 130,
+      "hfAlarm": 135,
+      "refPace": "2:15"
+    },
+    "laufen": {
+      "hfZiel": 140,
+      "hfAlarm": 150
+    },
+    "rad": {
+      "hfZiel": 115,
+      "megaKm": 50,
+      "megaBbDrain": 25
+    }
+  },
+  "folgetag": {
+    "Gehen": {
+      "ref": 3.5,
+      "h": -0.5,
+      "b": 0
+    },
+    "Schwimmen": {
+      "ref": 1000,
+      "h": -1,
+      "b": -5
+    },
+    "Radfahren": {
+      "ref": 10,
+      "h": -1,
+      "b": -7
+    },
+    "Laufen": {
+      "ref": 4,
+      "h": -1.5,
+      "b": -8
+    }
+  },
+  "erinnerungen": [
+    "Nach einem Infekt reichen 1–3 gute Nächte nicht als Freigabe – das Nervensystem erholt sich schneller als Atemwege und Immunsystem.",
+    "Konstanz schlägt Heldentaten: große Einzelreize kosten oft mehrere Erholungstage."
+  ]
+}
