@@ -958,6 +958,7 @@
             • <strong>Stress</strong>: Ø Stresslevel von <em>gestern</em> (ganzer Tag).<br/>
             • <strong>Sleep Score</strong>: Schlafwert der letzten Nacht.<br/>
             • <strong>KW-Intensitätsmin.</strong>: Intensitätsminuten der laufenden Woche (Mo–So).<br/>
+            • <strong>Ø Atemfrequenz</strong> und <strong>Hauttemperatur</strong> (optional): Schlaf → „Daten für Schlafzeitleiste“. Ab der Akut-Grenze zählt der Tag als Akut-Tag, auch ohne Symptome (Infekt statt Belastung).<br/>
             Leere Felder sind erlaubt, dann gibt die App aber keine Freigabe. Ohne vollständige Werte bleibt sie vorsichtig.
           </div>
         </details>
@@ -1085,6 +1086,24 @@
               <button type="button" data-step="ci-sleep" data-delta="-1">−</button>
               <input type="number" id="ci-sleep" min="10" max="100" step="1" />
               <button type="button" data-step="ci-sleep" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ci-resp">Ø Atemfrequenz <span data-p="atemNorm"></span></label>
+            <div class="stepper">
+              <button type="button" data-step="ci-resp" data-delta="-1">−</button>
+              <input type="number" id="ci-resp" min="5" max="40" step="1" />
+              <button type="button" data-step="ci-resp" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ci-skin">Hauttemp. (Abw. °C) <span data-p="hautNorm"></span></label>
+            <div class="stepper">
+              <button type="button" data-step="ci-skin" data-delta="-0.1">−</button>
+              <input type="number" id="ci-skin" min="-3" max="3" step="0.1" />
+              <button type="button" data-step="ci-skin" data-delta="0.1">+</button>
             </div>
           </div>
 
@@ -2646,7 +2665,9 @@
           bb:     { rotBis: 50, gelbBis: 59, normMin: 60, normMax: 85, gelbAb: 60, gruenAb: 70, abendMinWarn: 7, schwerBis: 30 },
           rhr:    { rotAb: 66, gelbAb: 64, normMin: 56, normMax: 63, gruenBis: 63 },
           stress: { rotAb: 40, gelbAb: 35, normMin: 25, normMax: 35, gruenBis: 33 },
-          sleep:  { rotBis: 65, gelbBis: 72, normMin: 75, normMax: 85 }
+          sleep:  { rotBis: 65, gelbBis: 72, normMin: 75, normMax: 85 },
+          atem:   { normMin: 12, normMax: 16, gelbAb: 18, akutAb: 20 },
+          haut:   { gelbAb: 0.5, akutAb: 1.0 }
         },
         disziplinen: {
           gehen:     { hfWarn: 105, tempoMin: 5.0, refHf: 95, refTempo: 5.5 },
@@ -2709,6 +2730,8 @@
           rhrChart: `Norm ${S.rhr.normMin}–${S.rhr.normMax} | Warn ≥ ${S.rhr.rotAb}`,
           stressNorm: `Norm ${S.stress.normMin}–${S.stress.normMax}`,
           sleepNorm: `Norm ${S.sleep.normMin}–${S.sleep.normMax}`,
+          atemNorm: `optional · akut ≥ ${S.atem.akutAb}`,
+          hautNorm: `optional · akut ≥ +${dez(S.haut.akutAb)}`,
           swimZiel: `${D.schwimmen.hfZiel}`,
           swimAlarm: `${D.schwimmen.hfAlarm}`,
           radZiel: `${D.rad.hfZiel}`,
@@ -2757,7 +2780,8 @@
         const idx = {
           date: col(['datum', 'date']), symptome: col(['symptome']), details: col(['symptom_details']),
           hfv: col(['hfv']), hfv7: col(['hfv7']), bbPeak: col(['bb_peak']), bbMin: col(['bb_min']),
-          rhr: col(['rhr']), stress: col(['stress']), sleep: col(['sleep']), imKw: col(['im_kw']), notiz: col(['notiz'])
+          rhr: col(['rhr']), stress: col(['stress']), sleep: col(['sleep']), imKw: col(['im_kw']), notiz: col(['notiz']),
+          resp: col(['atem']), skin: col(['haut'])
         };
         if (idx.date < 0) throw new Error('Spalte Datum fehlt');
         const num = v => v === undefined || v === '' ? null : Number(String(v).replace(',', '.'));
@@ -2778,6 +2802,7 @@
             date, sym, symptome: idx.symptome >= 0 ? (c[idx.symptome] || '').trim() : 'abklingend',
             hfv: num(c[idx.hfv]), hfv7: num(c[idx.hfv7]), bbPeak: num(c[idx.bbPeak]), bbMin: num(c[idx.bbMin]),
             rhr: num(c[idx.rhr]), stress: num(c[idx.stress]), sleep: num(c[idx.sleep]), imKw: num(c[idx.imKw]),
+            resp: idx.resp >= 0 ? num(c[idx.resp]) : null, skin: idx.skin >= 0 ? num(c[idx.skin]) : null,
             notiz: idx.notiz >= 0 ? (c[idx.notiz] || '') : '', aktivitaeten: []
           };
         }).filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.date));
@@ -2892,10 +2917,27 @@
         { key: 'husten',    icon: '😮‍💨', label: 'Husten / Bronchien',   akut: false, below: true },
         { key: 'hals',      icon: '🗣️', label: 'Hals / Stimme belegt',   akut: false, below: false },
         { key: 'schnupfen', icon: '🤧', label: 'Schnupfen',               akut: false, below: false },
-        { key: 'kopf',      icon: '🧠', label: 'Kopf-/Stirnhöhlendruck',  akut: false, below: false },
+        { key: 'kopf',      icon: '🧠', label: 'Kopfdruck / Stirnhöhle',  akut: false, below: false },
         { key: 'ohr',       icon: '👂', label: 'Ohrdruck',                akut: false, below: false },
-        { key: 'muede',     icon: '🥱', label: 'Ungewöhnlich müde',       akut: false, below: false }
+        { key: 'muede',     icon: '🥱', label: 'Ungewöhnlich müde',       akut: false, below: false },
+        { key: 'froesteln', icon: '🥶', label: 'Frösteln',                akut: true,  below: true },
+        { key: 'schweiss',  icon: '💦', label: 'Nachtschweiß',            akut: false, below: true },
+        { key: 'appetit',   icon: '🍽️', label: 'Wenig Appetit',          akut: false, below: false },
+        { key: 'lymph',     icon: '🔘', label: 'Lymphknoten Hals dick',   akut: false, below: false },
+        { key: 'herpes',    icon: '👄', label: 'Lippenherpes',            akut: false, below: false }
       ];
+
+      // Atemfrequenz (Ø Nacht) & Hauttemperatur-Abweichung: Bestätiger für Infekt statt Belastung
+      function vitalStatus(resp, skin) {
+        const A = P.saeulen.atem, H = P.saeulen.haut;
+        const reasons = [], hints = [];
+        if (resp != null && resp >= A.akutAb) reasons.push(`Atemfrequenz ${dez(resp)} brpm (≥ ${A.akutAb})`);
+        else if (resp != null && resp >= A.gelbAb) hints.push(`Atemfrequenz ${dez(resp)} brpm leicht erhöht`);
+        if (skin != null && skin >= H.akutAb) reasons.push(`Hauttemperatur +${dez(skin)}° (≥ +${dez(H.akutAb)})`);
+        else if (skin != null && skin >= H.gelbAb) hints.push(`Hauttemperatur +${dez(skin)}° leicht erhöht`);
+        const level = reasons.length ? 'red' : (hints.length ? 'yellow' : (resp == null && skin == null ? 'none' : 'green'));
+        return { level, reasons, hints };
+      }
 
       function deriveSymptome(sym) {
         const on = SYMPTOMS.filter(s => sym && sym[s.key]);
@@ -2909,9 +2951,11 @@
       }
 
       function symList(e) {
-        if (!e.sym) return symLabel(e.symptome);
+        const vs = vitalStatus(e.resp, e.skin);
+        const vt = vs.reasons.length ? ` · Infekt-Signal: ${vs.reasons.join(', ')}` : '';
+        if (!e.sym) return symLabel(e.symptome) + vt;
         const on = SYMPTOMS.filter(s => e.sym[s.key]).map(s => s.label);
-        return on.length ? on.join(', ') : 'keine';
+        return (on.length ? on.join(', ') : 'keine') + vt;
       }
 
       function numOrNull(v, allowZero) {
@@ -2937,8 +2981,11 @@
           sym = {};
           SYMPTOMS.forEach(s => { if (e.sym[s.key]) sym[s.key] = true; });
         }
-        const symptome = sym ? deriveSymptome(sym)
+        let symptome = sym ? deriveSymptome(sym)
           : (['akut', 'abklingend', 'frei'].includes(e.symptome) ? e.symptome : 'abklingend');
+        // Infekt-Signal aus Atemfrequenz/Hauttemperatur zählt als Akut-Tag – auch ohne Symptome
+        const vs = vitalStatus(numOrNull(e.resp), numOrNull(e.skin, true));
+        if (vs.level === 'red') symptome = 'akut';
         return {
           date: String(e.date || getTodayISO()),
           symptome,
@@ -2951,6 +2998,8 @@
           stress: numOrNull(e.stress),
           sleep: numOrNull(e.sleep),
           imKw: numOrNull(e.imKw, true),
+          resp: numOrNull(e.resp),
+          skin: numOrNull(e.skin, true),
           notiz: String(e.notiz || ''),
           aktivitaeten: Array.isArray(e.aktivitaeten) ? e.aktivitaeten : []
         };
@@ -3413,7 +3462,10 @@
         if (code === 'ROT') {
           colorClass = 'red';
           title = 'ROT – Strikte Schonung';
-          subtitle = latestEval.akutHfvAlarm
+          const vsL = vitalStatus(latest.resp, latest.skin);
+          subtitle = vsL.reasons.length
+            ? `Infekt-Signal: ${vsL.reasons.join(' & ')} – zählt als Akut-Tag, auch ohne Symptome.`
+            : latestEval.akutHfvAlarm
             ? `Akut-Alarm (HFV ≤ ${S.hfv.akutBis} ms)! System steht unter voller Infekt-/Stresslast.`
             : 'Dein Körper ist noch im Reparaturmodus – Couch hat heute Vorrang.';
           allow = ['Ruhe, Schlaf & warme Flüssigkeit (2–2,5 L)', `Max. 10–15 Min. flach & langsam gehen (HF < ${DZ.gehen.hfWarn} bpm)`, 'Koffein nur vormittags, sanft schnäuzen'];
@@ -3481,6 +3533,7 @@
         if (code === 'ROT' || code === 'ROT_BEW') {
           if (latestEval.missing.length) checklist.push({ ok: false, text: `Alle Werte eintragen (fehlt: ${latestEval.missing.join(', ')})` });
           checklist.push({ ok: latest.symptome !== 'akut', text: `Symptome abklingend oder frei (aktuell: ${symLabel(latest.symptome)})` });
+          checklist.push({ ok: vitalStatus(latest.resp, latest.skin).level !== 'red', text: `Atemfrequenz < ${S.atem.akutAb} (${fmtVal(latest.resp)}) & Hauttemperatur < +${dez(S.haut.akutAb)}° (${latest.skin == null ? '–' : dez(latest.skin)})` });
           checklist.push({ ok: stableStreak >= 2, text: `Mind. 2 Kalendertage in Folge ohne Rot-Marker (aktuell: ${stableStreak}/2)` });
           checklist.push({ ok: latest.hfv != null && latest.hfv >= S.hfv.gelbAb, text: `Nacht-HFV ≥ ${S.hfv.gelbAb} ms (aktuell: ${fmtVal(latest.hfv)} ms)` });
           checklist.push({ ok: latest.bbPeak != null && latest.bbPeak >= S.bb.gelbAb, text: `Body Battery Peak ≥ ${S.bb.gelbAb} (aktuell: ${fmtVal(latest.bbPeak)})` });
@@ -3719,9 +3772,18 @@
             val: `${fmtVal(e.sleep)}`,
             status: ev.sleep,
             norm: `Norm ${P.saeulen.sleep.normMin}–${P.saeulen.sleep.normMax} | Rot ≤ ${P.saeulen.sleep.rotBis}`,
-            extra: e.sleep == null ? 'fehlt' : (e.sleep >= P.saeulen.sleep.normMin ? 'Erholsamer Schlaf' : 'Schlafqualität reduziert'),
-            span2: true
-          }
+            extra: e.sleep == null ? 'fehlt' : (e.sleep >= P.saeulen.sleep.normMin ? 'Erholsamer Schlaf' : 'Schlafqualität reduziert')
+          },
+          (() => {
+            const vs = vitalStatus(e.resp, e.skin);
+            return {
+              name: 'Atem & Haut',
+              val: `${fmtVal(e.resp)} brpm · ${e.skin == null ? '–' : (e.skin > 0 ? '+' : '') + dez(e.skin)}°`,
+              status: vs.level,
+              norm: `Norm ${P.saeulen.atem.normMin}–${P.saeulen.atem.normMax} | Akut ≥ ${P.saeulen.atem.akutAb} / ≥ +${dez(P.saeulen.haut.akutAb)}°`,
+              extra: vs.reasons.length ? 'Infekt-Signal → Akut-Tag' : (vs.hints.length ? vs.hints.join(', ') : (vs.level === 'none' ? 'optional' : 'unauffällig'))
+            };
+          })()
         ];
 
         document.getElementById('pillars-grid').innerHTML = pillars.map(p => `
@@ -3760,6 +3822,7 @@
           `Check-in ${formatDateDE(e.date)}:`,
           `- Gefühl & Symptome: ${symLabel(e.symptome)} (${symList(e)})${e.notiz ? ' – ' + e.notiz : ''}`,
           `- 5 Säulen: HFV ${fmtVal(e.hfv)} ms (7T: ${fmtVal(e.hfv7)}), BB-Peak ${fmtVal(e.bbPeak)} (Abend-Min ${fmtVal(e.bbMin)}), RHR ${fmtVal(e.rhr)}, Stress ${fmtVal(e.stress)}, Sleep ${fmtVal(e.sleep)}`,
+          `- Atemfrequenz ${fmtVal(e.resp)} brpm, Hauttemperatur ${e.skin == null ? '–' : dez(e.skin)}°`,
           `- Aktuelle KW-Intensitätsminuten: ${fmtVal(e.imKw)}`,
           state.episodeActive ? `- Infekt-Episode ${formatDateDE(state.episode.start)}–${formatDateDE(state.episode.lastSick)}: ${state.inSchonzeit ? 'Schonzeit bis ' + formatDateDE(state.episode.earliestGreen) : 'Nachsorge bis ' + formatDateDE(state.episode.nachsorgeEnd)}` : '- Keine aktive Infekt-Episode',
           `- Korridor heute: ${state.korridor.filter(r => r.allowed).map(r => r.typ + ' bis ' + fmtDose(r.dose, r.unit)).join(', ') || 'kein Sport'}`,
@@ -3812,7 +3875,7 @@
 
         // Werte nur bei bestehendem Eintrag vorbelegen – sonst leer (Vortag als Platzhalter),
         // damit nie ein alter Wert unbemerkt als heutiger zählt
-        ['hfv', 'hfv7', 'bbPeak', 'bbMin', 'rhr', 'stress', 'sleep', 'imKw'].forEach(k => {
+        ['hfv', 'hfv7', 'bbPeak', 'bbMin', 'rhr', 'stress', 'sleep', 'imKw', 'resp', 'skin'].forEach(k => {
           const inp = document.getElementById('ci-' + k);
           inp.value = existing && existing[k] != null ? existing[k] : '';
           inp.placeholder = !existing && fallback && fallback[k] != null ? `Vortag ${fallback[k]}` : '';
@@ -3828,10 +3891,13 @@
           btn.classList.remove('active-red', 'active-yellow');
           if (selectedSym[s.key]) btn.classList.add(s.akut || s.below ? 'active-red' : 'active-yellow');
         });
-        const derived = deriveSymptome(selectedSym);
+        let derived = deriveSymptome(selectedSym);
+        const rEl = document.getElementById('ci-resp'), sEl = document.getElementById('ci-skin');
+        const vsD = vitalStatus(rEl ? numOrNull(rEl.value) : null, sEl ? numOrNull(sEl.value, true) : null);
+        if (vsD.level === 'red') derived = 'akut';
         const below = SYMPTOMS.some(x => x.below && selectedSym[x.key]);
         const col = derived === 'akut' ? 'var(--red)' : (derived === 'abklingend' ? 'var(--yellow)' : 'var(--green)');
-        document.getElementById('sym-derived').innerHTML = `Einstufung: <strong style="color:${col};">${symLabel(derived)}</strong>${below ? ' · <span style="color:var(--red);">unterhalb des Halses</span>' : ''}`;
+        document.getElementById('sym-derived').innerHTML = `Einstufung: <strong style="color:${col};">${symLabel(derived)}</strong>${below ? ' · <span style="color:var(--red);">unterhalb des Halses</span>' : ''}${vsD.reasons.length ? `<br/><span style="color:var(--red);">Infekt-Signal: ${vsD.reasons.join(', ')}</span>` : ''}${vsD.hints.length ? `<br/><span style="color:var(--yellow);">${vsD.hints.join(', ')}</span>` : ''}`;
       }
 
       function readCheckinDraft() {
@@ -3846,6 +3912,8 @@
           stress: document.getElementById('ci-stress').value,
           sleep: document.getElementById('ci-sleep').value,
           imKw: document.getElementById('ci-imKw').value,
+          resp: document.getElementById('ci-resp').value,
+          skin: document.getElementById('ci-skin').value,
           notiz: document.getElementById('ci-notiz').value.trim()
         });
       }
@@ -4226,7 +4294,7 @@
                   <span class="muted" style="font-weight:400;">(${symLabel(e.symptome)}${isBelowNeck(e) ? ' ↓' : ''})</span>
                 </div>
                 <div class="list-item-meta">
-                  HFV ${fmtVal(e.hfv)} ms • BB ${fmtVal(e.bbPeak)}/${fmtVal(e.bbMin)} • RHR ${fmtVal(e.rhr)} • Stress ${fmtVal(e.stress)} • Sleep ${fmtVal(e.sleep)}
+                  HFV ${fmtVal(e.hfv)} ms • BB ${fmtVal(e.bbPeak)}/${fmtVal(e.bbMin)} • RHR ${fmtVal(e.rhr)} • Stress ${fmtVal(e.stress)} • Sleep ${fmtVal(e.sleep)}${e.resp != null || e.skin != null ? ` • Atem ${fmtVal(e.resp)} • Haut ${e.skin == null ? '–' : dez(e.skin)}°` : ''}
                   ${e.sym ? '<br/>Symptome: ' + symList(e) : ''}
                   ${e.notiz ? '<br/>' + e.notiz : ''}
                 </div>
@@ -4279,9 +4347,9 @@
       }
 
       function exportCSV() {
-        const header = 'Datum;Symptome;Symptom_Details;HFV;HFV7;BB_Peak;BB_Min;RHR;Stress;Sleep;IM_KW;Notiz';
+        const header = 'Datum;Symptome;Symptom_Details;HFV;HFV7;BB_Peak;BB_Min;RHR;Stress;Sleep;IM_KW;Atem;Haut;Notiz';
         const rows = entries.map(e =>
-          [e.date, e.symptome, `"${symList(e)}"`, e.hfv ?? '', e.hfv7 ?? '', e.bbPeak ?? '', e.bbMin ?? '', e.rhr ?? '', e.stress ?? '', e.sleep ?? '', e.imKw ?? '', `"${(e.notiz || '').replace(/"/g, '""')}"`].join(';')
+          [e.date, e.symptome, `"${symList(e)}"`, e.hfv ?? '', e.hfv7 ?? '', e.bbPeak ?? '', e.bbMin ?? '', e.rhr ?? '', e.stress ?? '', e.sleep ?? '', e.imKw ?? '', e.resp ?? '', e.skin == null ? '' : String(e.skin).replace('.', ','), `"${(e.notiz || '').replace(/"/g, '""')}"`].join(';')
         );
         downloadFile(`gp-ampel-${getTodayISO()}.csv`, [header, ...rows].join('\n'), 'text/csv;charset=utf-8');
       }
@@ -4305,7 +4373,7 @@
 // Bei jedem App-Update steigt VERSION. Der Browser erkennt die geänderte sw.js,
 // die App zeigt „Neue Version verfügbar“, ein Tipp auf „Laden“ aktiviert sie.
 // Gesundheitsdaten liegen NICHT hier, sondern nur im localStorage des Browsers.
-const VERSION = '2.1.0';
+const VERSION = '2.2.0';
 const CACHE_NAME = 'gp-ampel-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
@@ -4396,16 +4464,16 @@ self.addEventListener('fetch', e => {
           btn.addEventListener('click', () => {
             const inp = document.getElementById(btn.dataset.step);
             const delta = Number(btn.dataset.delta);
-            const cur = inp.value !== '' ? Number(inp.value) : (parseFloat((inp.placeholder || '').replace(/[^0-9.]/g, '')) || 0);
+            const cur = inp.value !== '' ? Number(inp.value) : (parseFloat((inp.placeholder || '').replace(/[^0-9.,-]/g, '').replace(',', '.')) || 0);
             const min = Number(inp.min);
             const max = Number(inp.max);
-            inp.value = Math.min(max, Math.max(min, cur + delta));
+            inp.value = Math.round(Math.min(max, Math.max(min, cur + delta)) * 10) / 10;
             updateCheckinPreview();
           });
         });
 
-        ['ci-hfv', 'ci-hfv7', 'ci-bbPeak', 'ci-bbMin', 'ci-rhr', 'ci-stress', 'ci-sleep', 'ci-imKw'].forEach(id => {
-          document.getElementById(id).addEventListener('input', updateCheckinPreview);
+        ['ci-hfv', 'ci-hfv7', 'ci-bbPeak', 'ci-bbMin', 'ci-rhr', 'ci-stress', 'ci-sleep', 'ci-imKw', 'ci-resp', 'ci-skin'].forEach(id => {
+          document.getElementById(id).addEventListener('input', () => { updateSymptomTiles(); updateCheckinPreview(); });
         });
 
         // Note quick chips
@@ -4542,7 +4610,7 @@ self.addEventListener('fetch', e => {
       }
 
       // ---- Versionen & Updates ----
-      const APP_VERSION = '2.1.0';
+      const APP_VERSION = '2.2.0';
       let swReg = null;
       let waitingSW = null;
       function showUpdateBanner(worker) {
