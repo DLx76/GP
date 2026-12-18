@@ -225,8 +225,10 @@
     .dot-yellow { background: var(--yellow); box-shadow: 0 0 8px rgba(245, 158, 11, 0.7); }
     .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
     .dot-none { background: #475569; }
+    .update-banner { display: none; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--cyan-border); background: var(--cyan-bg); font-size: 0.88rem; }
+    .update-banner.visible { display: flex; }
     #tagebuch-frame { width: 100%; height: calc(100dvh - 170px); min-height: 480px; border: 0; border-radius: 16px; background: #121212; display: block; }
-    #tab-ampel.no-data > :not(#profil-warn):not(#empty-state) { display: none !important; }
+    #tab-ampel.no-data > :not(#profil-warn):not(#empty-state):not(#anleitung) { display: none !important; }
     .sym-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .sym-grid .select-tile span { overflow-wrap: anywhere; min-width: 0; }
     .sym-grid .select-tile { flex-direction: row; justify-content: flex-start; min-height: 42px; font-size: 0.8rem; text-align: left; gap: 8px; }
@@ -545,7 +547,7 @@
     }
     @media (min-width: 500px) {
       .tile-grid-5 {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(6, 1fr);
       }
     }
 
@@ -826,6 +828,14 @@
     </header>
 
     <!-- 48h Regeneration Lock Banner -->
+    <div class="update-banner" id="update-banner">
+      <div><strong>🔄 Neue Version verfügbar</strong><br/><span class="muted">Deine Daten bleiben erhalten.</span></div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-update-now" style="width:auto;">Laden</button>
+        <button type="button" class="btn btn-sm" id="btn-update-later" style="width:auto;">Später</button>
+      </div>
+    </div>
+
     <div class="lock-banner" id="lock-banner">
       <strong>⚠️ 48h Regenerations-Pflicht nach Mega-Belastung</strong>
       <span id="lock-banner-text" style="font-size:0.84rem;color:#fde68a;">
@@ -923,6 +933,68 @@
       <div class="card">
         <div class="card-title" id="next-stage-title">Was fehlt bis zur nächsten Stufe?</div>
         <ul class="checklist" id="next-stage-list"></ul>
+      </div>
+
+      <!-- Anleitung -->
+      <div class="card" id="anleitung">
+        <div class="card-title">ℹ️ Anleitung</div>
+        <details class="recipe-acc">
+          <summary>☀️ Täglicher Ablauf (2 Minuten) <span>▾</span></summary>
+          <div class="muted">
+            1. <strong>Morgens Check-in</strong>: Symptome antippen, Garmin-Werte eintragen, 1–2 Notiz-Chips, speichern.<br/>
+            2. <strong>Ampel ansehen</strong>: Stufe, „Heute erlaubt/tabu“ und der <strong>Belastungskorridor</strong> sagen dir, was heute geht.<br/>
+            3. <strong>Vor dem Sport</strong> in <strong>Aktivität</strong> schauen: Warnhinweis und Korridor sind vorbelegt. <strong>Danach</strong> dort die echten Werte speichern (Ø HF und BB-Abnahme aus Garmin). Das Tagebuch füllt sich automatisch.<br/>
+            4. <strong>Nächster Morgen</strong>: Mit dem neuen Check-in prüft die App die Folgenacht. Passt sie, steigt der Korridor eine Stufe. Sonst geht es zurück.<br/>
+            5. <strong>Einmal pro Woche</strong>: Verlauf → JSON exportieren (Backup!).
+          </div>
+        </details>
+        <details class="recipe-acc">
+          <summary>⌚ Welcher Garmin-Wert gehört wohin? <span>▾</span></summary>
+          <div class="muted">
+            • <strong>Nacht-HFV</strong> und <strong>7-Tage-HFV</strong>: HFV-Status, Wert der letzten Nacht und 7-Tage-Durchschnitt.<br/>
+            • <strong>Body Battery Peak</strong>: der Höchststand heute Morgen nach dem Schlaf.<br/>
+            • <strong>BB Abend-Min</strong>: der Tiefststand gestern Abend vor dem Schlafen.<br/>
+            • <strong>Ruhepuls</strong>: Ruheherzfrequenz von heute.<br/>
+            • <strong>Stress</strong>: Ø Stresslevel von <em>gestern</em> (ganzer Tag).<br/>
+            • <strong>Sleep Score</strong>: Schlafwert der letzten Nacht.<br/>
+            • <strong>KW-Intensitätsmin.</strong>: Intensitätsminuten der laufenden Woche (Mo–So).<br/>
+            Leere Felder sind erlaubt, dann gibt die App aber keine Freigabe. Ohne vollständige Werte bleibt sie vorsichtig.
+          </div>
+        </details>
+        <details class="recipe-acc">
+          <summary>🤧 Symptome vs. Notiz-Chips <span>▾</span></summary>
+          <div class="muted">
+            <strong>Symptome zählen für die Ampel</strong>: Ein einziger Haken heißt „nicht symptomfrei“. Was gestern da war, ist vorbelegt und muss aktiv abgewählt werden.<br/>
+            <strong>Notiz-Chips</strong> sind nur deine subjektive Einordnung (Schlaf, Energie, Essen, Alkohol …). Sie ändern die Ampel nicht, helfen aber beim Verstehen einer schlechten Nacht.
+            „Halskratzen“ und „Kopfschmerzen“ setzen zusätzlich den passenden Symptom-Haken.
+          </div>
+        </details>
+        <details class="recipe-acc">
+          <summary>🎯 Belastungskorridor lesen <span>▾</span></summary>
+          <div class="muted">
+            Beispiel: „Gehen bis 3,5 km · Ø HF max. 100 bpm“. Die Strecke ist die <strong>Obergrenze</strong> für heute, kein Pflichtprogramm.
+            Der Puls ist eine <strong>Obergrenze</strong> und kein Zielpuls. Bei deinem normalen Tempo liegt er sonst um 90–95.<br/>
+            Die Zeile „Folgenacht ≈ …“ ist die Prognose, wie die nächste Nacht bei dieser Dosis ungefähr aussieht.<br/>
+            Grauer/roter Punkt = heute nicht. Gelb = mit Vorsicht (kleinere Stufe oder Folgenacht steht noch aus).
+          </div>
+        </details>
+        <details class="recipe-acc">
+          <summary>🔋 Was ist die BB-Abnahme? <span>▾</span></summary>
+          <div class="muted">
+            Wie viele Body-Battery-Punkte die Aktivität gekostet hat. In Garmin Connect: Aktivität öffnen → „Body Battery“ bzw. „Auswirkung auf Body Battery“ (z. B. −3).
+            Flottes Gehen kostet bei dir normalerweise 2–4 Punkte. Ab 25 Punkten gilt eine Einheit als Mega-Belastung → 48 h Pause.
+          </div>
+        </details>
+        <details class="recipe-acc">
+          <summary>🗂️ Die Tabs <span>▾</span></summary>
+          <div class="muted">
+            • <strong>Ampel</strong>: dein heutiger Status, Korridor, Infekt-Phase, was bis zur nächsten Stufe fehlt.<br/>
+            • <strong>Check-in</strong>: Tageswerte und Symptome (einmal morgens; ein Tag lässt sich jederzeit nachbearbeiten).<br/>
+            • <strong>Aktivität</strong>: Warnhinweis für heute, Werte aus dem Korridor vorbelegt. Hier erfasst du jede Einheit (auch Sauna und Kraftkreis).<br/>
+            • <strong>Tagebuch</strong>: nur die Historie (Wochen-, Monats-, Jahreswerte). Löschen geht hier, Erfassen in „Aktivität“.<br/>
+            • <strong>Verlauf</strong>: Kurven, alle Check-ins (antippen = bearbeiten), Import/Export.
+          </div>
+        </details>
       </div>
 
       <!-- Copy Button für GP-Notebook -->
@@ -1028,12 +1100,18 @@
 
         <div class="form-group">
           <label class="form-label" for="ci-notiz">Notiz &amp; Körpergefühl</label>
-          <textarea id="ci-notiz" placeholder="z. B. Schlaf, Energie, Nase/Hals/Kopf, Koffein..."></textarea>
+          <textarea id="ci-notiz" placeholder="Kurz: Wie fühlst du dich? Schlaf, Energie, Besonderheiten…"></textarea>
           <div class="chips-wrap" id="note-chips">
-            <button type="button" class="chip" data-chip="Koffein nur vormittags">+ Koffein nur vormittags</button>
-            <button type="button" class="chip" data-chip="Gut geschlafen">+ Gut geschlafen</button>
-            <button type="button" class="chip" data-chip="Müde/antriebslos">+ Müde/antriebslos</button>
-            <button type="button" class="chip" data-chip="Sanft geschnäuzt">+ Sanft geschnäuzt</button>
+            <button type="button" class="chip" data-chip="Gut geschlafen">😴 Gut geschlafen</button>
+            <button type="button" class="chip" data-chip="Schlecht geschlafen">😵 Schlecht geschlafen</button>
+            <button type="button" class="chip" data-chip="Voller Tatendrang">⚡ Voller Tatendrang</button>
+            <button type="button" class="chip" data-chip="Müde/antriebslos">🪫 Müde/antriebslos</button>
+            <button type="button" class="chip" data-chip="Schwer/spät gegessen">🍝 Schwer/spät gegessen</button>
+            <button type="button" class="chip" data-chip="Alkohol">🍷 Alkohol</button>
+            <button type="button" class="chip" data-chip="Stress/Termindruck">⏱️ Stress/Termindruck</button>
+            <button type="button" class="chip" data-chip="Schwere Beine/Muskelkater">🦵 Schwere Beine/Muskelkater</button>
+            <button type="button" class="chip" data-chip="Halskratzen" data-sym-link="hals">🗣️ Halskratzen</button>
+            <button type="button" class="chip" data-chip="Kopfschmerzen" data-sym-link="kopf">🧠 Kopfschmerzen</button>
           </div>
         </div>
 
@@ -1050,11 +1128,12 @@
 
     <!-- ==================== TAB 3: SPORT ==================== -->
     <section id="tab-sport" class="tab-panel">
+      <div class="card" id="act-banner" style="display:none;"></div>
       <div class="card">
-        <div class="card-title">Effizienz-Frühwarner &amp; Aktivitäts-Log</div>
+        <div class="card-title">Aktivität erfassen</div>
 
         <div class="form-group">
-          <label class="form-label" for="sp-date">Datum der Aktivität</label>
+          <label class="form-label" for="sp-date">Datum</label>
           <input type="date" id="sp-date" />
         </div>
 
@@ -1066,6 +1145,7 @@
             <button type="button" class="select-tile" data-typ="Radfahren">🚴<span>Radfahren</span></button>
             <button type="button" class="select-tile" data-typ="Laufen">🏃<span>Laufen</span></button>
             <button type="button" class="select-tile" data-typ="Sauna">🧖<span>Sauna</span></button>
+            <button type="button" class="select-tile" data-typ="Kraft">💪<span>Kraftkreis</span></button>
           </div>
         </div>
 
@@ -1077,17 +1157,17 @@
         </div>
 
         <div class="preview-box" id="sp-live-eval">
-          <strong>Effizienz-Check:</strong> Werte eingeben für Live-Bewertung.
+          <strong>Check:</strong> Werte eingeben.
         </div>
 
         <button type="button" class="btn btn-primary" id="btn-save-sport">
-          ➕ Aktivität loggen
+          💾 Aktivität speichern
         </button>
       </div>
 
       <!-- Geloggte Aktivitäten -->
       <div class="card">
-        <div class="card-title">Letzte Aktivitäten</div>
+        <div class="card-title">Letzte Aktivitäten <span class="muted">vollständige Historie: Tab Tagebuch</span></div>
         <div class="list-stack" id="sport-list"></div>
       </div>
 
@@ -1372,7 +1452,7 @@
 &lt;body&gt;
 
   &lt;header&gt;
-    &lt;h1&gt;Trainingstagebuch&lt;/h1&gt;
+    &lt;div&gt;&lt;h1&gt;Trainingstagebuch&lt;/h1&gt;&lt;div style=&quot;font-size:0.78rem;color:var(--text-dim);margin-top:2px;&quot;&gt;Historie · erfasst wird im Tab „Aktivität“&lt;/div&gt;&lt;/div&gt;
     &lt;button class=&quot;btn-icon&quot; id=&quot;btn-settings&quot;&gt;⚙️&lt;/button&gt;
   &lt;/header&gt;
 
@@ -2213,9 +2293,10 @@
         histEl.innerHTML = sorted.map(e =&gt; {
           let text = &#x27;&#x27;;
           let badgeColor = &#x27;var(--c-kraft)&#x27;;
-          if (e.type === &#x27;gehen&#x27;) { text = `${e.schritte} Schritte`; badgeColor = &#x27;var(--c-gehen)&#x27;; }
+          if (e.type === &#x27;gehen&#x27;) { text = `${e.gp &amp;&amp; e.gp.km ? e.gp.km + &#x27; km&#x27; + (e.gp.hf ? &#x27; • Ø &#x27; + e.gp.hf + &#x27; bpm&#x27; : &#x27;&#x27;) + (e.schritte ? &#x27; • &#x27; : &#x27;&#x27;) : &#x27;&#x27;}${e.schritte ? e.schritte + &#x27; Schritte&#x27; : &#x27;&#x27;}`; badgeColor = &#x27;var(--c-gehen)&#x27;; }
           else if (e.type === &#x27;laufen&#x27;) { text = `${e.distanz} km in ${e.zeit} (${e.gefühl || &#x27;Solide&#x27;})`; badgeColor = &#x27;var(--c-laufen)&#x27;; }
           else if (e.type === &#x27;schwimmen&#x27;) { text = `${e.distanz} m in ${e.zeit}`; badgeColor = &#x27;var(--c-schwimmen)&#x27;; }
+          else if (e.type === &#x27;rad&#x27;) { text = `${e.distanz} km${e.zeit ? &#x27; in &#x27; + e.zeit : &#x27;&#x27;}`; badgeColor = &#x27;#38bdf8&#x27;; }
           else if (e.type === &#x27;sauna&#x27;) { text = `${e.gaenge} ${Number(e.gaenge) === 1 ? &#x27;Gang&#x27; : &#x27;Gänge&#x27;}`; badgeColor = &#x27;var(--c-sauna)&#x27;; }
           else if (e.type === &#x27;kraftkreis&#x27;) {
             const kArr = Array.isArray(e.klimm) ? e.klimm : [0,0,0];
@@ -2392,8 +2473,12 @@
         _clear(type, keepDate);
         fill(type, null);
       };
+      // Nur noch Historie: Kacheln öffnen die Historie, Bearbeiten erfolgt nicht hier
+      document.querySelectorAll(&#x27;.tile&#x27;).forEach(t =&gt; t.setAttribute(&#x27;data-modal&#x27;, &#x27;modal-historie&#x27;));
+      editEntry = function () { alert(&#x27;Neue Einträge und Korrekturen bitte im Tab „Aktivität“ erfassen. Hier kannst du Einträge nur löschen.&#x27;); };
     })();
   &lt;/script&gt;
+  &lt;style&gt;button[onclick^=&quot;editEntry&quot;] { display: none !important; } .tile { cursor: pointer; }&lt;/style&gt;
 &lt;/body&gt;
 &lt;/html&gt;"></iframe>
     </section>
@@ -2462,6 +2547,8 @@
 
       <!-- PWA Installations-Kit -->
       <div class="card">
+        <div class="card-title"><span>App-Version</span><span class="muted" id="app-version">–</span></div>
+        <button type="button" class="btn btn-sm" id="btn-check-update" style="width:100%;margin-bottom:16px;">🔄 Nach Update suchen</button>
         <div class="card-title">PWA-Installations-Kit (GitHub Pages / Android)</div>
         <p class="muted" style="margin-top:0;">
           Lade diese 3 Dateien herunter und lege sie zusammen mit dieser Datei (umbenannt in <code>index.html</code>) in ein GitHub-Repository:
@@ -2504,7 +2591,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
         </svg>
-        <span>Sport</span>
+        <span>Aktivität</span>
       </button>
       <button type="button" class="nav-btn" data-tab="tagebuch">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -3077,10 +3164,10 @@
       function getLadder() {
         const D = P.disziplinen, F = P.folgetag;
         return {
-          Gehen:     { icon: '🚶', unit: 'km', steps: [2, 2.5, 3, 3.5, 4, 5, 6], restartIdx: 3, minCode: 'GELB', cap: { GELB: 4 }, hf: `Ø HF ≤ ${D.gehen.hfWarn} bpm bei ≥ ${dez(D.gehen.tempoMin)} km/h`, ref: F.Gehen.ref, def: F.Gehen },
-          Schwimmen: { icon: '🏊', unit: 'm',  steps: [600, 800, 1000, 1200, 1500, 2000], restartIdx: 2, minCode: 'GRUEN_1', cap: { GRUEN_1: 800 }, hf: `Ø HF ≤ ${D.schwimmen.hfZiel} bpm, Abbruch ≥ ${D.schwimmen.hfAlarm}`, ref: F.Schwimmen.ref, def: F.Schwimmen },
-          Radfahren: { icon: '🚴', unit: 'km', steps: [8, 10, 13, 16, 20, 25, 35], restartIdx: 2, minCode: 'GRUEN_1', cap: { GRUEN_1: 10 }, hf: `flach, Ø HF ≤ ${D.rad.hfZiel} bpm`, ref: F.Radfahren.ref, def: F.Radfahren },
-          Laufen:    { icon: '🏃', unit: 'km', steps: [2.5, 3, 3.5, 4, 4.5, 5, 6], restartIdx: 0, minCode: 'GRUEN_1', cap: { GRUEN_1: 3 }, hf: `Ø HF ≤ ${D.laufen.hfZiel} bpm, Abbruch ≥ ${D.laufen.hfAlarm}, sehr locker`, ref: F.Laufen.ref, def: F.Laufen }
+          Gehen:     { icon: '🚶', unit: 'km', steps: [2, 2.5, 3, 3.5, 4, 5, 6], restartIdx: 3, minCode: 'GELB', cap: { GELB: 4 }, hf: `Ø HF max. ${D.gehen.hfWarn} bpm · Tempo ≥ ${dez(D.gehen.tempoMin)} km/h`, ref: F.Gehen.ref, def: F.Gehen },
+          Schwimmen: { icon: '🏊', unit: 'm',  steps: [600, 800, 1000, 1200, 1500, 2000], restartIdx: 2, minCode: 'GRUEN_1', cap: { GRUEN_1: 800 }, hf: `Ø HF max. ${D.schwimmen.hfZiel} bpm · Abbruch ab ${D.schwimmen.hfAlarm}`, ref: F.Schwimmen.ref, def: F.Schwimmen },
+          Radfahren: { icon: '🚴', unit: 'km', steps: [8, 10, 13, 16, 20, 25, 35], restartIdx: 2, minCode: 'GRUEN_1', cap: { GRUEN_1: 10 }, hf: `flach · Ø HF max. ${D.rad.hfZiel} bpm`, ref: F.Radfahren.ref, def: F.Radfahren },
+          Laufen:    { icon: '🏃', unit: 'km', steps: [2.5, 3, 3.5, 4, 4.5, 5, 6], restartIdx: 0, minCode: 'GRUEN_1', cap: { GRUEN_1: 3 }, hf: `Ø HF max. ${D.laufen.hfZiel} bpm · Abbruch ab ${D.laufen.hfAlarm} · sehr locker`, ref: F.Laufen.ref, def: F.Laufen }
         };
       }
       const CODE_RANK = { ROT: 0, ROT_BEW: 1, GELB: 2, GRUEN_1: 3, GRUEN_2: 4 };
@@ -3798,83 +3885,176 @@
         switchTab('ampel');
       }
 
-      // ---- Tab 3: Sport ----
+      // ---- Tab 3: Aktivität (einzige Erfassung; Tagebuch zeigt die Historie) ----
+      const SPORT_TO_TB = { Gehen: 'gehen', Laufen: 'laufen', Schwimmen: 'schwimmen', Radfahren: 'rad', Sauna: 'sauna', Kraft: 'kraftkreis' };
+      const KRAFT_EX = [['klimm', '🧗 Klimmzüge'], ['liege', '🤸 Liegestütz'], ['knie', '🦵 Kniebeuge'], ['plank', '⏱️ Plank (Sek.)']];
+
+      function timeToSec(str) {
+        const p = String(str || '').trim().split(':').map(x => parseInt(x, 10));
+        if (!p.length || p.some(isNaN)) return 0;
+        if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
+        if (p.length === 2) return p[0] * 60 + p[1];
+        return p[0] * 60; // nur Minuten
+      }
+      function secToPace(sec) {
+        return `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+      }
+
+      function renderActBanner(state) {
+        const el = document.getElementById('act-banner');
+        if (!state) { el.style.display = 'none'; return; }
+        const D = P.disziplinen;
+        const map = {
+          ROT: ['red', '🛑 ROT – heute kein Sport', `Höchstens 10–15 Min. flach gehen (Ø HF unter ${D.gehen.hfWarn}). Keine Sauna.`],
+          ROT_BEW: ['red', '🛑 ROT (Bewährung) – heute kein Sport', `Nur ein kurzer flacher Spaziergang (15–20 Min., Ø HF unter ${D.gehen.hfWarn}).`],
+          GELB: ['yellow', '⚠️ GELB – heute nur moderat', 'Gehen und kurze flache Radfahrten im Korridor. Kein Laufen, Schwimmen, Kraft oder Sauna.'],
+          GRUEN_1: ['green', '✅ GRÜN 1 – ein Sportreiz im Korridor', 'Höchstens eine Einheit, danach ein Pausentag und Folgenacht-Check.'],
+          GRUEN_2: ['green', '✅ GRÜN 2 – Training im Korridor', `Wochen-Deckel ${state.imCapText} Intensitätsminuten. Nach Mega-Einheiten 48 h Pause.`]
+        };
+        const [col, title, text] = map[state.code];
+        el.style.display = '';
+        el.style.borderColor = `var(--${col}-border)`;
+        el.style.background = `var(--${col}-bg)`;
+        el.innerHTML = `<div style="font-weight:800;font-size:1.02rem;">${title}</div><div class="muted" style="margin-top:4px;color:var(--text);">${text}${state.lockReason ? `<br/><strong>48h-Sperre:</strong> ${state.lockReason}` : ''}</div>`;
+      }
+
+      function korridorHint(state) {
+        if (!state) return { allowed: true, text: 'Noch kein Check-in – kein Korridor berechnet.' };
+        if (selectedSport === 'Sauna') {
+          const ok = state.code.startsWith('GRUEN');
+          return { allowed: ok, text: ok ? 'Sauna erlaubt: 1–2 Gänge, nicht am selben Tag wie Sport.' : 'Sauna erst ab GRÜN.' };
+        }
+        if (selectedSport === 'Kraft') {
+          const ok = state.code.startsWith('GRUEN');
+          return { allowed: ok, text: ok ? (state.code === 'GRUEN_1' ? 'Kraft zählt als Sportreiz: nicht zusätzlich zu einer anderen Einheit, danach Pausentag.' : 'Kraftkreis im Rahmen des Wochen-Deckels.') : 'Krafttraining erst ab GRÜN.' };
+        }
+        const row = state.korridor.find(r => r.typ === selectedSport);
+        if (!row) return { allowed: true, text: '' };
+        if (!row.allowed) return { allowed: false, text: `Heute nicht im Korridor: ${row.note}` };
+        return { allowed: true, dose: row.dose, unit: row.unit, text: `Korridor heute: bis ${fmtDose(row.dose, row.unit)} · ${row.hf}` };
+      }
+
       function renderSportFields() {
-        const wrap = document.getElementById('sport-dynamic-fields');
+        const state = computeAmpelState(entries);
+        renderActBanner(state);
+        const k = korridorHint(state);
+        const D = P.disziplinen;
+        const dose = k.allowed && k.dose != null ? k.dose : '';
+        const fg = (id, label, input) => `<div class="form-group"><label class="form-label" for="${id}">${label}</label>${input}</div>`;
+        const hfInput = (max) => `<input type="number" id="sp-hf" step="1" placeholder="Obergrenze ${max}" />`;
+        const bbInput = `<input type="number" id="sp-bb" step="1" placeholder="aus Garmin" />`;
         let html = '';
         if (selectedSport === 'Gehen') {
-          html = `
-            <div class="input-grid-2">
-              <div class="form-group"><label class="form-label" for="sp-w1">Distanz (km)</label><input type="number" id="sp-w1" step="0.1" value="3.5" /></div>
-              <div class="form-group"><label class="form-label" for="sp-w2">Tempo (km/h) <span>Ref ${dez(P.disziplinen.gehen.refTempo)}</span></label><input type="number" id="sp-w2" step="0.1" value="5.0" /></div>
-              <div class="form-group"><label class="form-label" for="sp-hf">Ø HF (bpm) <span>Warn &gt;${P.disziplinen.gehen.hfWarn}</span></label><input type="number" id="sp-hf" step="1" value="94" /></div>
-              <div class="form-group"><label class="form-label" for="sp-bb">BB-Abnahme</label><input type="number" id="sp-bb" step="1" value="3" /></div>
-            </div>`;
-        } else if (selectedSport === 'Schwimmen') {
-          html = `
-            <div class="input-grid-2">
-              <div class="form-group"><label class="form-label" for="sp-w1">Distanz (m) <span>Stufe 1: 600–800</span></label><input type="number" id="sp-w1" step="50" value="800" /></div>
-              <div class="form-group"><label class="form-label" for="sp-w2">Pace (/100m) <span>Ref ${P.disziplinen.schwimmen.refPace}</span></label><input type="text" id="sp-w2" value="2:12" /></div>
-              <div class="form-group"><label class="form-label" for="sp-hf">Ø HF (bpm) <span>Warn ≥${P.disziplinen.schwimmen.hfAlarm}</span></label><input type="number" id="sp-hf" step="1" value="119" /></div>
-              <div class="form-group"><label class="form-label" for="sp-bb">BB-Abnahme</label><input type="number" id="sp-bb" step="1" value="5" /></div>
-            </div>`;
+          html = `<div class="input-grid-2">
+            ${fg('sp-w1', 'Strecke (km)', `<input type="number" id="sp-w1" step="0.1" value="${dose}" />`)}
+            ${fg('sp-w2', `Ø Tempo (km/h) <span>Ref ${dez(D.gehen.refTempo)}</span>`, `<input type="number" id="sp-w2" step="0.1" value="${D.gehen.refTempo}" />`)}
+            ${fg('sp-hf', `Ø HF (bpm) <span>max. ${D.gehen.hfWarn}</span>`, hfInput(D.gehen.hfWarn))}
+            ${fg('sp-bb', 'BB-Abnahme', bbInput)}
+            ${fg('sp-steps', 'Schritte (optional)', `<input type="number" id="sp-steps" step="100" placeholder="für das Tagebuch" />`)}
+          </div>`;
         } else if (selectedSport === 'Laufen') {
-          html = `
-            <div class="input-grid-2">
-              <div class="form-group"><label class="form-label" for="sp-w1">Distanz (km) <span>Stufe 1: 2,5–3</span></label><input type="number" id="sp-w1" step="0.1" value="3.0" /></div>
-              <div class="form-group"><label class="form-label" for="sp-w2">Pace (/km) <span>6:40–7:00</span></label><input type="text" id="sp-w2" value="6:45" /></div>
-              <div class="form-group"><label class="form-label" for="sp-hf">Ø HF (bpm) <span>Warn ≥${P.disziplinen.laufen.hfAlarm}</span></label><input type="number" id="sp-hf" step="1" value="134" /></div>
-              <div class="form-group"><label class="form-label" for="sp-bb">BB-Abnahme</label><input type="number" id="sp-bb" step="1" value="8" /></div>
-            </div>`;
+          html = `<div class="input-grid-2">
+            ${fg('sp-w1', 'Strecke (km)', `<input type="number" id="sp-w1" step="0.1" value="${dose}" />`)}
+            ${fg('sp-time', 'Zeit (mm:ss)', `<input type="text" id="sp-time" inputmode="numeric" placeholder="z. B. 20:00" />`)}
+            ${fg('sp-hf', `Ø HF (bpm) <span>max. ${D.laufen.hfZiel}</span>`, hfInput(D.laufen.hfZiel))}
+            ${fg('sp-bb', 'BB-Abnahme', bbInput)}
+            ${fg('sp-feel', 'Wie war\'s?', `<select id="sp-feel"><option>Easy-Peasy</option><option>Locker</option><option selected>Solide</option><option>Anstrengend</option><option>Ausgepowert</option></select>`)}
+          </div>`;
+        } else if (selectedSport === 'Schwimmen') {
+          html = `<div class="input-grid-2">
+            ${fg('sp-w1', 'Strecke (m)', `<input type="number" id="sp-w1" step="50" value="${dose}" />`)}
+            ${fg('sp-time', 'Zeit (mm:ss)', `<input type="text" id="sp-time" inputmode="numeric" placeholder="z. B. 17:30" />`)}
+            ${fg('sp-hf', `Ø HF (bpm) <span>max. ${D.schwimmen.hfZiel}</span>`, hfInput(D.schwimmen.hfZiel))}
+            ${fg('sp-bb', 'BB-Abnahme', bbInput)}
+          </div>`;
         } else if (selectedSport === 'Radfahren') {
-          html = `
-            <div class="input-grid-2">
-              <div class="form-group"><label class="form-label" for="sp-w1">Distanz (km) <span>Sperre ≥${P.disziplinen.rad.megaKm}</span></label><input type="number" id="sp-w1" step="0.5" value="10" /></div>
-              <div class="form-group"><label class="form-label" for="sp-hf">Ø HF (bpm) <span>Stufe 1 ≤${P.disziplinen.rad.hfZiel}</span></label><input type="number" id="sp-hf" step="1" value="106" /></div>
-              <div class="form-group"><label class="form-label" for="sp-bb">BB-Abnahme <span>Sperre ≥${P.disziplinen.rad.megaBbDrain}</span></label><input type="number" id="sp-bb" step="1" value="5" /></div>
-            </div>`;
+          html = `<div class="input-grid-2">
+            ${fg('sp-w1', `Strecke (km) <span>Sperre ≥${D.rad.megaKm}</span>`, `<input type="number" id="sp-w1" step="0.5" value="${dose}" />`)}
+            ${fg('sp-time', 'Dauer (hh:mm, optional)', `<input type="text" id="sp-time" placeholder="z. B. 0:35" />`)}
+            ${fg('sp-hf', `Ø HF (bpm) <span>max. ${D.rad.hfZiel}</span>`, hfInput(D.rad.hfZiel))}
+            ${fg('sp-bb', `BB-Abnahme <span>Sperre ≥${D.rad.megaBbDrain}</span>`, bbInput)}
+          </div>`;
         } else if (selectedSport === 'Sauna') {
-          html = `
-            <div class="form-group">
-              <label class="form-label" for="sp-w1">Anzahl Saunagänge (1–3)</label>
-              <select id="sp-w1">
-                <option value="1">1 Gang (sehr sanft)</option>
-                <option value="2" selected>2 Gänge (Standard / Stufe 1)</option>
-                <option value="3">3 Gänge (höherer Kreislaufreiz)</option>
-              </select>
-            </div>`;
+          html = fg('sp-w1', 'Anzahl Saunagänge', `<select id="sp-w1"><option value="1">1 Gang (sehr sanft)</option><option value="2" selected>2 Gänge</option><option value="3">3 Gänge (höherer Kreislaufreiz)</option></select>`);
+        } else if (selectedSport === 'Kraft') {
+          html = KRAFT_EX.map(([key, label]) => `
+            <div class="form-group"><div class="form-label">${label}</div>
+              <div class="tile-grid-3">${[1, 2, 3].map(i => `<input type="number" id="sp-k-${key}-${i}" min="0" step="1" placeholder="${i}. Satz" />`).join('')}</div>
+            </div>`).join('');
         }
+        const hintCol = !k.allowed ? 'var(--red)' : 'var(--cyan)';
+        html = (k.text ? `<div class="progress-note" style="margin-bottom:12px;border-color:${hintCol};color:var(--text);">${k.text}${k.allowed && k.dose != null ? '<br/><span class="muted">Vorbelegt mit der Obergrenze. Nach der Einheit die echten Werte eintragen.</span>' : ''}</div>` : '') + html;
+        const wrap = document.getElementById('sport-dynamic-fields');
         wrap.innerHTML = html;
         wrap.querySelectorAll('input, select').forEach(el => el.addEventListener('input', updateSportLiveEval));
         updateSportLiveEval();
       }
 
       function readSportDraft() {
+        const v = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+        const ts = Date.now();
+        const typ = selectedSport;
+        const w1 = typ === 'Kraft' ? KRAFT_EX.reduce((s, [key]) => s + [1, 2, 3].reduce((a, i) => a + (Number(v(`sp-k-${key}-${i}`)) || 0), 0), 0) : (Number(v('sp-w1')) || 0);
+        let w2 = '';
+        const sec = timeToSec(v('sp-time'));
+        if (typ === 'Gehen') w2 = Number(v('sp-w2')) || 0;
+        if (typ === 'Laufen' && sec && w1) w2 = secToPace(sec / w1);
+        if (typ === 'Schwimmen' && sec && w1) w2 = secToPace(sec / (w1 / 100));
         return {
-          id: 'act-' + Date.now(),
-          typ: selectedSport,
-          wert1: document.getElementById('sp-w1') ? document.getElementById('sp-w1').value : 0,
-          wert2: document.getElementById('sp-w2') ? document.getElementById('sp-w2').value : '',
-          hf: document.getElementById('sp-hf') ? Number(document.getElementById('sp-hf').value) : 0,
-          bbDrain: document.getElementById('sp-bb') ? Number(document.getElementById('sp-bb').value) : 0,
-          notiz: document.getElementById('sp-notiz').value.trim()
+          id: 'tb-' + ts,
+          ts,
+          typ,
+          wert1: w1,
+          wert2: w2,
+          hf: Number(v('sp-hf')) || 0,
+          bbDrain: Number(v('sp-bb')) || 0,
+          zeit: v('sp-time'),
+          schritte: Number(v('sp-steps')) || 0,
+          gefuehl: v('sp-feel'),
+          kraft: typ === 'Kraft' ? Object.fromEntries(KRAFT_EX.map(([key]) => [key, [1, 2, 3].map(i => Number(v(`sp-k-${key}-${i}`)) || 0)])) : null,
+          notiz: v('sp-notiz').trim()
         };
       }
 
       function updateSportLiveEval() {
         const state = computeAmpelState(entries);
         const draft = readSportDraft();
-        const dateStr = document.getElementById('sp-date').value || (state ? state.latest.date : getTodayISO());
-        const ev = evaluateActivity(draft, state ? state.code : 'ROT', dateStr);
-        const colorVar = ev.level === 'red' ? 'var(--red)' : (ev.level === 'yellow' ? 'var(--yellow)' : 'var(--green)');
-        document.getElementById('sp-live-eval').innerHTML = `<strong>Effizienz-Check:</strong> <span style="color:${colorVar};font-weight:700;">${ev.badge}</span><br/><span class="muted">${ev.text}</span>`;
+        const dateStr = document.getElementById('sp-date').value || getTodayISO();
+        const k = korridorHint(state);
+        const parts = [];
+        if (!k.allowed) parts.push(`<span style="color:var(--red);font-weight:700;">Außerhalb des heutigen Korridors</span>`);
+        else if (k.dose != null && draft.wert1 > k.dose) parts.push(`<span style="color:var(--yellow);font-weight:700;">Mehr als der Korridor (bis ${fmtDose(k.dose, k.unit)})</span>`);
+        if (draft.typ !== 'Kraft' && draft.typ !== 'Sauna' && !draft.hf) {
+          parts.push('<span class="muted">Ø HF eintragen, dann folgt der Effizienz-Check.</span>');
+        } else {
+          const ev = evaluateActivity(draft, state ? state.code : 'ROT', dateStr);
+          const colorVar = ev.level === 'red' ? 'var(--red)' : (ev.level === 'yellow' ? 'var(--yellow)' : 'var(--green)');
+          parts.push(`<span style="color:${colorVar};font-weight:700;">${ev.badge}</span>${ev.text ? `<br/><span class="muted">${ev.text}</span>` : ''}`);
+        }
+        document.getElementById('sp-live-eval').innerHTML = `<strong>Check:</strong> ${parts.join('<br/>')}`;
+      }
+
+      function readTb() {
+        try { return JSON.parse(localStorage.getItem(TB_KEY)) || []; } catch (e) { return []; }
+      }
+      function writeTb(store) {
+        localStorage.setItem(TB_KEY, JSON.stringify(store));
+        reloadTagebuch();
       }
 
       function saveSportActivity() {
-        const state = computeAmpelState(entries);
-        const dateStr = document.getElementById('sp-date').value || (state ? state.latest.date : getTodayISO());
-        const act = readSportDraft();
+        const dateStr = document.getElementById('sp-date').value || getTodayISO();
+        const d = readSportDraft();
+        if (['Gehen', 'Laufen', 'Schwimmen', 'Radfahren'].includes(d.typ) && !d.wert1) {
+          showToast('Bitte die Strecke eintragen.');
+          return;
+        }
+        if (d.typ === 'Kraft' && !d.wert1) {
+          showToast('Bitte mindestens einen Satz eintragen.');
+          return;
+        }
 
+        // 1) Ampel-Aktivität
         let entry = entries.find(e => e.date === dateStr);
         if (!entry) {
           // Kein Kopieren alter Werte: Tag ohne Check-in bleibt leer (zählt nicht als grün)
@@ -3883,11 +4063,25 @@
           entries.push(entry);
         }
         entry.aktivitaeten = entry.aktivitaeten || [];
-        entry.aktivitaeten.push(act);
+        entry.aktivitaeten.push({ id: d.id, typ: d.typ, wert1: d.wert1, wert2: d.wert2, hf: d.hf, bbDrain: d.bbDrain, notiz: d.notiz });
         saveData();
+
+        // 2) Tagebuch-Eintrag (Historie)
+        const tb = { id: d.ts, type: SPORT_TO_TB[d.typ], date: dateStr };
+        if (d.typ === 'Gehen') { tb.schritte = d.schritte; tb.gp = { km: d.wert1, kmh: d.wert2, hf: d.hf || '', bb: d.bbDrain || '' }; }
+        if (d.typ === 'Laufen') { tb.distanz = d.wert1; tb.zeit = d.zeit; tb['gefühl'] = d.gefuehl || 'Solide'; tb.gp = { hf: d.hf || '', bb: d.bbDrain || '' }; }
+        if (d.typ === 'Schwimmen') { tb.distanz = d.wert1; tb.zeit = d.zeit || '00:00'; tb.gp = { hf: d.hf || '', bb: d.bbDrain || '' }; }
+        if (d.typ === 'Radfahren') { tb.distanz = d.wert1; tb.zeit = d.zeit; tb.gp = { hf: d.hf || '', bb: d.bbDrain || '' }; }
+        if (d.typ === 'Sauna') tb.gaenge = d.wert1;
+        if (d.typ === 'Kraft') Object.assign(tb, d.kraft);
+        const store = readTb();
+        store.push(tb);
+        writeTb(store);
+
         document.getElementById('sp-notiz').value = '';
         renderAll();
-        showToast(`${act.typ} für ${formatDateDE(dateStr)} geloggt!`);
+        renderSportFields();
+        showToast(`${d.typ} für ${formatDateDE(dateStr)} gespeichert – auch im Tagebuch`);
       }
 
       function renderSportList() {
@@ -3914,6 +4108,7 @@
           else if (a.typ === 'Schwimmen') detail = `${a.wert1} m • ${a.wert2 || '–'}/100m • Ø ${a.hf} bpm`;
           else if (a.typ === 'Radfahren') detail = `${a.wert1} km • Ø ${a.hf} bpm • BB −${a.bbDrain}`;
           else if (a.typ === 'Laufen') detail = `${a.wert1} km • ${a.wert2 || '–'}/km • Ø ${a.hf} bpm`;
+          else if (a.typ === 'Kraft') detail = `${a.wert1} Wiederholungen/Sek. gesamt`;
           else detail = `${a.wert1} km • ${a.wert2 || '–'} km/h • Ø ${a.hf} bpm • BB −${a.bbDrain}`;
 
           return `
@@ -3935,8 +4130,9 @@
           btn.addEventListener('click', () => {
             const d = btn.dataset.delDate;
             const id = btn.dataset.delAct;
-            openModal('Aktivität löschen?', 'Diese Aktivität wird dauerhaft entfernt.', () => {
+            openModal('Aktivität löschen?', 'Die Aktivität wird aus Ampel und Tagebuch entfernt.', () => {
               const entry = entries.find(e => e.date === d);
+              if (String(id).startsWith('tb-')) writeTb(readTb().filter(x => String(x.id) !== String(id).slice(3)));
               if (entry) {
                 entry.aktivitaeten = (entry.aktivitaeten || []).filter(a => a.id !== id);
                 saveData();
@@ -4106,14 +4302,20 @@
 
       function downloadPWASW() {
         const content = `// GP Ampel – Service Worker
-// Netzwerk zuerst (Updates kommen sofort an), bei fehlender Verbindung aus dem Cache.
+// Bei jedem App-Update steigt VERSION. Der Browser erkennt die geänderte sw.js,
+// die App zeigt „Neue Version verfügbar“, ein Tipp auf „Laden“ aktiviert sie.
 // Gesundheitsdaten liegen NICHT hier, sondern nur im localStorage des Browsers.
-const CACHE_NAME = 'gp-ampel-v2';
+const VERSION = '2.1.0';
+const CACHE_NAME = 'gp-ampel-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));
-  self.skipWaiting();
+  // Neue Version vollständig vorladen, aber erst nach Bestätigung aktivieren
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS.map(a => new Request(a, { cache: 'reload' })))));
+});
+
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
@@ -4121,16 +4323,14 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
+// Cache zuerst: Die App läuft stabil in der installierten Version, offline wie online.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
   e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
+    caches.open(CACHE_NAME).then(c => c.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => {
+      if (res.ok) c.put(e.request, res.clone());
+      return res;
+    }).catch(() => c.match('./index.html'))))
   );
 });`;
         downloadFile('sw.js', content, 'application/javascript');
@@ -4151,6 +4351,10 @@ self.addEventListener('fetch', e => {
       function switchTab(tabName) {
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         document.getElementById(`tab-${tabName}`).classList.add('active');
+        if (tabName === 'sport') {
+          document.getElementById('sp-date').value = getTodayISO();
+          renderSportFields();
+        }
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
@@ -4209,7 +4413,12 @@ self.addEventListener('fetch', e => {
           chip.addEventListener('click', () => {
             const ta = document.getElementById('ci-notiz');
             const val = ta.value.trim();
-            ta.value = val ? `${val}, ${chip.dataset.chip}` : chip.dataset.chip;
+            if (!val.split(', ').includes(chip.dataset.chip)) ta.value = val ? `${val}, ${chip.dataset.chip}` : chip.dataset.chip;
+            if (chip.dataset.symLink) {
+              selectedSym[chip.dataset.symLink] = true;
+              updateSymptomTiles();
+              updateCheckinPreview();
+            }
           });
         });
 
@@ -4225,6 +4434,7 @@ self.addEventListener('fetch', e => {
           });
         });
         document.getElementById('btn-save-sport').addEventListener('click', saveSportActivity);
+        document.getElementById('sp-date').addEventListener('change', updateSportLiveEval);
 
         // Chart Range
         document.getElementById('btn-range-14').addEventListener('click', () => {
@@ -4258,7 +4468,7 @@ self.addEventListener('fetch', e => {
               renderAll();
               if (entries.length) {
                 loadCheckinForm(entries[entries.length - 1].date);
-                document.getElementById('sp-date').value = entries[entries.length - 1].date;
+                document.getElementById('sp-date').value = getTodayISO();
               }
               renderSportFields();
               showToast(`Importiert: ${what}`);
@@ -4299,7 +4509,7 @@ self.addEventListener('fetch', e => {
 
         // Optional Service Worker Registration (falls über HTTPS/GitHub Pages gehostet)
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          setupUpdates();
         }
       }
 
@@ -4331,8 +4541,56 @@ self.addEventListener('fetch', e => {
         if (frame && frame.contentWindow) frame.contentWindow.location.reload();
       }
 
+      // ---- Versionen & Updates ----
+      const APP_VERSION = '2.1.0';
+      let swReg = null;
+      let waitingSW = null;
+      function showUpdateBanner(worker) {
+        waitingSW = worker;
+        document.getElementById('update-banner').classList.add('visible');
+      }
+      function setupUpdates() {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          swReg = reg;
+          if (reg.waiting && navigator.serviceWorker.controller) showUpdateBanner(reg.waiting);
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner(nw);
+            });
+          });
+          reg.update().catch(() => {});
+        }).catch(() => {});
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          location.reload();
+        });
+        // Beim Zurückkehren in die App erneut nach Updates schauen
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && swReg) swReg.update().catch(() => {});
+        });
+      }
+      function checkForUpdates() {
+        if (!swReg) { showToast(`Version ${APP_VERSION} – Update-Prüfung nur in der installierten App.`); return; }
+        showToast('Suche nach Update …');
+        swReg.update().then(() => {
+          if (swReg.waiting) showUpdateBanner(swReg.waiting);
+          else if (!swReg.installing) showToast(`Du hast die neueste Version (${APP_VERSION}).`);
+        }).catch(() => showToast('Keine Verbindung – Offline-Version aktiv.'));
+      }
+
       // ---- Init ----
       window.addEventListener('message', handleTagebuchMessage);
+      document.getElementById('app-version').textContent = `Version ${APP_VERSION}`;
+      document.getElementById('btn-update-now').addEventListener('click', () => {
+        if (waitingSW) waitingSW.postMessage({ type: 'SKIP_WAITING' });
+        else location.reload();
+      });
+      document.getElementById('btn-update-later').addEventListener('click', () => document.getElementById('update-banner').classList.remove('visible'));
+      document.getElementById('btn-check-update').addEventListener('click', checkForUpdates);
       injectManifest();
       loadProfile();
       loadData();
@@ -4341,7 +4599,7 @@ self.addEventListener('fetch', e => {
       renderAll();
       const latestDate = entries.length ? entries[entries.length - 1].date : getTodayISO();
       loadCheckinForm(latestDate);
-      document.getElementById('sp-date').value = latestDate;
+      document.getElementById('sp-date').value = getTodayISO();
       renderSportFields();
     })();
   </script>
