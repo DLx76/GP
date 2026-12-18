@@ -225,6 +225,10 @@
     .dot-yellow { background: var(--yellow); box-shadow: 0 0 8px rgba(245, 158, 11, 0.7); }
     .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
     .dot-none { background: #475569; }
+    .info-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 6px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--cyan-border); background: var(--cyan-bg); color: #7dd3fc; font-size: 0.75rem; font-weight: 800; font-style: italic; font-family: Georgia, serif; cursor: pointer; vertical-align: middle; padding: 0; }
+    .lbl-main { display: inline-flex; align-items: center; gap: 0; }
+    .info-pop { display: none; margin: -2px 0 8px; padding: 8px 10px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--cyan-border); font-size: 0.8rem; line-height: 1.45; color: var(--text); }
+    .info-pop.open { display: block; }
     .update-banner { display: none; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--cyan-border); background: var(--cyan-bg); font-size: 0.88rem; }
     .update-banner.visible { display: flex; }
     #tagebuch-frame { width: 100%; height: calc(100dvh - 170px); min-height: 480px; border: 0; border-radius: 16px; background: #121212; display: block; }
@@ -955,7 +959,7 @@
             • <strong>Body Battery Peak</strong>: der Höchststand heute Morgen nach dem Schlaf.<br/>
             • <strong>BB Abend-Min</strong>: der Tiefststand gestern Abend vor dem Schlafen.<br/>
             • <strong>Ruhepuls</strong>: Ruheherzfrequenz von heute.<br/>
-            • <strong>Stress</strong>: Ø Stresslevel von <em>gestern</em> (ganzer Tag).<br/>
+            • <strong>Stress</strong>: Ø Stresslevel von <em>gestern</em> über den ganzen Tag (Garmin: Stress → Tag). <strong>Nicht</strong> der „Stress Ø“ aus dem Schlafbericht, der ist nur der Schlafstress und meist viel niedriger.<br/>
             • <strong>Sleep Score</strong>: Schlafwert der letzten Nacht.<br/>
             • <strong>KW-Intensitätsmin.</strong>: Intensitätsminuten der laufenden Woche (Mo–So).<br/>
             • <strong>Ø Atemfrequenz</strong> und <strong>Hauttemperatur</strong> (optional): Schlaf → „Daten für Schlafzeitleiste“. Ab der Akut-Grenze zählt der Tag als Akut-Tag, auch ohne Symptome (Infekt statt Belastung).<br/>
@@ -1072,7 +1076,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="ci-stress">Stress <span data-p="stressNorm"></span></label>
+            <label class="form-label" for="ci-stress">Stress (Ø gestern, ganzer Tag) <span data-p="stressNorm"></span></label>
             <div class="stepper">
               <button type="button" data-step="ci-stress" data-delta="-1">−</button>
               <input type="number" id="ci-stress" min="5" max="100" step="1" />
@@ -4373,7 +4377,7 @@
 // Bei jedem App-Update steigt VERSION. Der Browser erkennt die geänderte sw.js,
 // die App zeigt „Neue Version verfügbar“, ein Tipp auf „Laden“ aktiviert sie.
 // Gesundheitsdaten liegen NICHT hier, sondern nur im localStorage des Browsers.
-const VERSION = '2.2.0';
+const VERSION = '2.2.2';
 const CACHE_NAME = 'gp-ampel-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
@@ -4609,8 +4613,53 @@ self.addEventListener('fetch', e => {
         if (frame && frame.contentWindow) frame.contentWindow.location.reload();
       }
 
+      // ---- (i)-Hilfen im Check-in: wo finde ich den Wert in Garmin? ----
+      const FIELD_INFO = {
+        'ci-date': 'Der Tag des Check-ins, normalerweise heute. Ältere Tage kannst du auswählen und korrigieren.',
+        'ci-hfv': 'Garmin Connect → Gesundheitsstatistiken → HFV-Status: der Wert der letzten Nacht („Ø über Nacht“). Steht auch im Schlafbericht unter „Ø HFV über Nacht“.',
+        'ci-hfv7': 'Garmin Connect → HFV-Status → „7-Tage-Durchschnitt“ (Zahl in ms, nicht das Wort „Unausgewogen“).',
+        'ci-bbPeak': 'Garmin Connect → Body Battery: der Höchststand heute Morgen nach dem Aufwachen (höchster Punkt der Kurve).',
+        'ci-bbMin': 'Garmin Connect → Body Battery, Tag <em>gestern</em>: der Tiefststand am Abend vor dem Schlafengehen.',
+        'ci-rhr': 'Garmin Connect → Herzfrequenz → „Ruheherzfrequenz“ von heute. Steht auch im Schlafbericht.',
+        'ci-stress': 'Garmin Connect → Stress, Tag <em>gestern</em> → „Gesamt“ bzw. Ø Stresslevel über den ganzen Tag. <strong>Nicht</strong> „Stress Ø“ aus dem Schlafbericht, das ist nur der Schlafstress.',
+        'ci-sleep': 'Garmin Connect → Schlaf → Sleep Score der letzten Nacht (0–100).',
+        'ci-imKw': 'Garmin Connect → Intensitätsminuten → Wert der laufenden Woche (Mo–So), nicht der Tageswert.',
+        'ci-resp': 'Garmin Connect → Schlaf → „Daten für Schlafzeitleiste“ → „Ø Atemfrequenz“ (brpm). Optional. Ab der Akut-Grenze zählt der Tag als Akut-Tag.',
+        'ci-skin': 'Garmin Connect → Schlaf → „Daten für Schlafzeitleiste“ → „Ø Veränderung der Hauttemperatur“ (z. B. −0,1). Optional, Minus mit dem −-Knopf.'
+      };
+      function setupFieldInfo() {
+        Object.entries(FIELD_INFO).forEach(([id, text]) => {
+          const label = document.querySelector(`label[for="${id}"]`);
+          if (!label || label.querySelector('.info-btn')) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'info-btn';
+          btn.textContent = 'i';
+          btn.setAttribute('aria-label', 'Wo finde ich den Wert?');
+          const pop = document.createElement('div');
+          pop.className = 'info-pop';
+          pop.innerHTML = text;
+          // Feldname + (i) links zusammenfassen, Norm-Angabe bleibt rechts
+          const normSpan = label.querySelector('span');
+          const main = document.createElement('div');
+          main.className = 'lbl-main';
+          [...label.childNodes].filter(n => n !== normSpan).forEach(n => main.appendChild(n));
+          main.appendChild(btn);
+          label.insertBefore(main, normSpan || null);
+          label.insertAdjacentElement('afterend', pop);
+          btn.addEventListener('click', ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const open = !pop.classList.contains('open');
+            document.querySelectorAll('.info-pop.open').forEach(x => x.classList.remove('open'));
+            if (open) pop.classList.add('open');
+          });
+          pop.addEventListener('click', () => pop.classList.remove('open'));
+        });
+      }
+
       // ---- Versionen & Updates ----
-      const APP_VERSION = '2.2.0';
+      const APP_VERSION = '2.2.2';
       let swReg = null;
       let waitingSW = null;
       function showUpdateBanner(worker) {
@@ -4652,6 +4701,7 @@ self.addEventListener('fetch', e => {
 
       // ---- Init ----
       window.addEventListener('message', handleTagebuchMessage);
+      setupFieldInfo();
       document.getElementById('app-version').textContent = `Version ${APP_VERSION}`;
       document.getElementById('btn-update-now').addEventListener('click', () => {
         if (waitingSW) waitingSW.postMessage({ type: 'SKIP_WAITING' });

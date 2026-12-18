@@ -2,7 +2,7 @@
 // Bei jedem App-Update steigt VERSION. Der Browser erkennt die geänderte sw.js,
 // die App zeigt „Neue Version verfügbar“, ein Tipp auf „Laden“ aktiviert sie.
 // Gesundheitsdaten liegen NICHT hier, sondern nur im localStorage des Browsers.
-const VERSION = '2.2.0';
+const VERSION = '2.2.2';
 const CACHE_NAME = 'gp-ampel-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
  
@@ -30,4 +30,3 @@ self.addEventListener('fetch', e => {
     }).catch(() => c.match('./index.html'))))
   );
 });
- 
