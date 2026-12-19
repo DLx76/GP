@@ -721,7 +721,7 @@
       margin: 0 auto;
       height: var(--nav-h);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
     }
     .nav-btn {
       background: none;
@@ -732,7 +732,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
       min-height: 48px;
@@ -808,6 +808,77 @@
       font-size: 0.88rem;
       color: #cbd5e1;
     }
+
+    /* ==================== AKUT-TRIAGE ==================== */
+    .tr-hint { font-size: 0.8rem; color: #bae6fd; background: var(--cyan-bg); border: 1px solid var(--cyan-border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.45; }
+    .tr-kicker { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--muted); }
+    .tr-card-red { border-color: var(--red-border); }
+    .tr-card-yellow { border-color: var(--yellow-border); }
+    .tr-sub { font-size: 0.8rem; color: var(--muted); margin: -4px 0 10px; }
+    .tr-q { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin: 12px 0 6px; }
+    .tr-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tr-pills.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .tr-pill { min-height: 40px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: #cbd5e1; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: center; font-family: inherit; }
+    .tr-pill.on { background: var(--cyan-bg); border-color: var(--cyan); color: #7dd3fc; }
+    .tr-pill.on-green { background: var(--green-bg); border-color: var(--green); color: #86efac; }
+    .tr-pill.on-yellow { background: var(--yellow-bg); border-color: var(--yellow); color: #fcd34d; }
+    .tr-pill.on-red { background: var(--red-bg); border-color: var(--red); color: #fca5a5; }
+    .tr-pill.on-dark { background: #263248; border-color: #475569; color: var(--text); }
+    .tr-yn { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+    .tr-yn:first-child { border-top: none; padding-top: 2px; }
+    .tr-yn-t { font-size: 0.86rem; font-weight: 700; }
+    .tr-yn-d { font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .tr-yn-src { font-size: 0.68rem; color: #64748b; margin-top: 2px; }
+    .tr-yn .tr-pills { flex-shrink: 0; flex-wrap: nowrap; }
+    .tr-yn .tr-pill { min-width: 54px; }
+    .tr-box { border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; margin-top: 8px; border: 1px solid var(--border); background: var(--card-2); line-height: 1.45; }
+    .tr-box.red { background: var(--red-bg); border-color: var(--red-border); color: #fecaca; }
+    .tr-box.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); color: #fde68a; }
+    .tr-box.green { background: var(--green-bg); border-color: var(--green-border); color: #bbf7d0; }
+    .tr-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .tr-box li { margin-bottom: 3px; }
+    .tr-check { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #cbd5e1; margin-top: 8px; cursor: pointer; }
+    .tr-check input { width: 18px; height: 18px; accent-color: #38bdf8; }
+    .tr-result { border-radius: var(--radius); padding: 16px; margin-bottom: 12px; border: 2px solid var(--border); }
+    .tr-result.red { background: var(--red-bg); border-color: var(--red); }
+    .tr-result.yellow { background: var(--yellow-bg); border-color: var(--yellow); }
+    .tr-result.green { background: var(--green-bg); border-color: var(--green); }
+    .tr-result.cyan { background: var(--cyan-bg); border-color: var(--cyan); }
+    .tr-result h3 { margin: 4px 0 6px; font-size: 1rem; }
+    .tr-result p { margin: 0 0 6px; font-size: 0.85rem; line-height: 1.45; }
+    .tr-result-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .tr-pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; line-height: 1.5; background: #0b0f17; border: 1px solid var(--border); border-radius: 12px; padding: 12px; max-height: 420px; overflow: auto; margin: 10px 0 0; color: #e2e8f0; }
+    .tr-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .tr-head h2 { margin: 0; font-size: 1.05rem; }
+    .tr-src { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+    .tr-src a { color: #7dd3fc; }
+    #tr-print-area { display: none; }
+    @media print {
+      html:has(body.tr-printing) { background: #fff !important; }
+      body.tr-printing { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      body.tr-printing > *:not(#tr-print-area) { display: none !important; }
+      body.tr-printing #tr-print-area { display: block !important; color: #000; font-family: Arial, sans-serif; }
+      #tr-print-area h1 { font-size: 15pt; margin: 0 0 4pt; }
+      #tr-print-area .tr-print-meta { font-size: 9pt; color: #444; margin-bottom: 10pt; border-bottom: 1px solid #000; padding-bottom: 6pt; }
+      #tr-print-area pre { white-space: pre-wrap; font-family: Arial, sans-serif; font-size: 10pt; line-height: 1.4; margin: 0; }
+      @page { margin: 14mm; size: A4 portrait; }
+    }
+    .tr-lab-wrap { overflow-x: auto; margin: 0 -4px; }
+    .tr-lab { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    .tr-lab th, .tr-lab td { padding: 5px 4px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .tr-lab th:first-child, .tr-lab td:first-child { text-align: left; white-space: normal; }
+    .tr-lab th { color: var(--muted); font-weight: 600; }
+    .tr-lab th button { background: none; border: none; color: #7dd3fc; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+    .tr-lab td.hi { color: #fca5a5; font-weight: 700; }
+    .tr-lab td.lo { color: #fcd34d; font-weight: 700; }
+    .tr-lab .grp td { color: var(--cyan); font-weight: 700; text-align: left; padding-top: 10px; border-bottom: none; }
+    .tr-lab-unit { color: var(--muted); font-size: 0.68rem; }
+    .tr-lab-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tr-lab-in label { font-size: 0.72rem; color: var(--muted); }
+    .tr-lab-in input { min-height: 40px; padding: 6px 10px; font-size: 0.95rem; }
+    .tr-ev { font-size: 0.72rem; margin-top: 3px; color: var(--muted); }
+    .tr-ev b { font-weight: 700; }
+    .tr-ev .ok { color: #86efac; } .tr-ev .mid { color: #7dd3fc; } .tr-ev .no { color: #fcd34d; }
   </style>
 </head>
 <body>
@@ -2589,6 +2660,178 @@
         </ol>
       </div>
     </section>
+
+    <!-- ==================== TAB: AKUT-TRIAGE ==================== -->
+    <section id="tab-akut" class="tab-panel">
+      <div class="tr-head">
+        <div>
+          <div class="tr-kicker">Nur bei Bedarf · unabhängig von der Ampel</div>
+          <h2>Akut-Triage &amp; Arzt-Anamnese</h2>
+          <div class="muted" id="tr-updated" style="font-size:0.74rem;"></div>
+        </div>
+        <button type="button" class="btn btn-sm" id="tr-reset-open">Zurücksetzen</button>
+      </div>
+
+      <div class="tr-hint"><strong>Hinweis:</strong> Ersetzt keine ärztliche Untersuchung. Die Seite hilft, kein Warnzeichen zu übersehen, und bereitet das Arztgespräch vor. Ampel, Check-in und Schonzeit-Regeln bleiben davon unberührt. Deine Eingaben bleiben gespeichert, bis du zurücksetzt.</div>
+
+      <!-- Block 1 -->
+      <div class="card">
+        <div class="card-title"><span>1 · Verlauf &amp; Temperatur</span><span class="badge badge-cyan" id="tr-tag-badge" style="display:none;"></span></div>
+        <div class="tr-q">Beginn der Beschwerden</div>
+        <input type="date" id="tr-start" />
+        <div class="tr-pills" style="margin-top:6px;">
+          <button type="button" class="tr-pill" id="tr-start-today">Heute</button>
+          <button type="button" class="tr-pill" id="tr-start-yest">Gestern</button>
+          <button type="button" class="tr-pill" id="tr-start-clear">Leeren</button>
+        </div>
+        <div class="tr-q">Verlauf seit gestern</div>
+        <div class="tr-pills" id="tr-verlauf"></div>
+        <div class="tr-q">Temperatur-Messung</div>
+        <div class="tr-pills" id="tr-methode"></div>
+        <div id="tr-temp-wrap">
+          <div class="input-grid-2" style="margin-top:10px;">
+            <div><div class="tr-q" style="margin-top:0;">Gemessen (°C)</div><input type="number" inputmode="decimal" step="0.1" min="33" max="43" id="tr-temp" placeholder="z. B. 37,2" /></div>
+            <div><div class="tr-q" style="margin-top:0;">Dein Normalwert <span id="tr-base-lbl"></span> (°C)</div><input type="number" inputmode="decimal" step="0.1" min="33" max="39" id="tr-base" /></div>
+          </div>
+          <div id="tr-delta" class="tr-box" style="display:none;"></div>
+        </div>
+        <div class="tr-q">Fieberzeichen (mehrere möglich)</div>
+        <div class="tr-pills" id="tr-feversigns"></div>
+        <div id="tr-feverdur-wrap" style="display:none;">
+          <div class="tr-q">Wie lange schon erhöht?</div>
+          <div class="tr-pills" id="tr-feverdur"></div>
+        </div>
+        <div class="tr-q">Heute Fiebersenker / Schmerzmittel genommen?</div>
+        <div class="tr-pills" id="tr-antipyr"></div>
+        <div id="tr-antipyr-warn" class="tr-box yellow" style="display:none;">Schmerzmittel dämpfen Temperatur und Beschwerden. Werte wirken dadurch besser, als du bist. Sie geben <strong>nie</strong> Belastung frei.</div>
+      </div>
+
+      <!-- Block 2 -->
+      <div class="card tr-card-red">
+        <div class="tr-kicker" style="color:#fca5a5;">2 · Warnzeichen</div>
+        <div class="card-title" style="margin-top:2px;">Red Flags → noch heute zum Arzt</div>
+        <p class="tr-sub">Standard ist „Nein“. Schon ein „Ja“ ergibt ROT.</p>
+        <div id="tr-red"></div>
+      </div>
+
+      <!-- Block 3 -->
+      <div class="card tr-card-yellow">
+        <div class="tr-kicker" style="color:#fcd34d;">3 · Abklärung</div>
+        <div class="card-title" style="margin-top:2px;">Hausarzt-Gründe → Termin in 24–48 Std.</div>
+        <div id="tr-autoyellow" class="tr-box yellow" style="display:none;"></div>
+        <div id="tr-yellow"></div>
+        <div class="tr-box" style="margin-top:12px;">
+          <div class="card-title" style="margin:0 0 4px;"><span>Mandel-Check (Centor)</span><span class="badge" id="tr-centor-badge">0 / 4</span></div>
+          <div class="tr-yn-d" style="margin-bottom:8px;">Nur bei Halsschmerzen sinnvoll. Ab 3 Punkten GELB: ein Rachenabstrich oder ein Antibiotikum kann dann gemeinsam besprochen werden (DEGAM S3 Halsschmerzen).</div>
+          <div class="tr-pills" id="tr-centor"></div>
+          <label class="tr-check"><input type="checkbox" id="tr-ue45" /> Ich bin über 45 (die Leitlinie zieht dann 1 Punkt ab, gespeichert)</label>
+        </div>
+      </div>
+
+      <!-- Block 4 -->
+      <div class="card">
+        <div class="card-title">4 · Symptom-Steckbrief</div>
+        <div id="tr-symptoms"></div>
+        <div id="tr-caf-wrap" class="tr-box" style="display:none;">
+          <div class="tr-yn-t">Koffein-Check</div>
+          <div class="tr-yn-d" style="margin-bottom:6px;">Koffein heute oder gestern abrupt auf 0 mg reduziert? Entzugskopfschmerz fühlt sich ähnlich an wie Stirnhöhlendruck.</div>
+          <div class="tr-pills" id="tr-caf"></div>
+        </div>
+        <div class="tr-q">Husten</div>
+        <div class="tr-pills" id="tr-cough"></div>
+        <div id="tr-sec-wrap" style="display:none;">
+          <div class="tr-q">Farbe von Nasensekret / Auswurf</div>
+          <div class="tr-pills" id="tr-sec"></div>
+          <div class="tr-yn-d" style="margin-top:4px;">Gelb-grün allein beweist keine bakterielle Infektion. Es zählt nur zusammen mit anderen Zeichen.</div>
+        </div>
+        <div class="tr-q">Ohren</div>
+        <div class="tr-pills" id="tr-ears"></div>
+      </div>
+
+      <!-- Block 5 -->
+      <div class="card">
+        <div class="card-title">5 · Mittel, Messwerte &amp; Alltag</div>
+        <div class="tr-q" style="margin-top:0;">Bereits eingesetzte Mittel (deine Hausapotheke)</div>
+        <div class="tr-pills" id="tr-meds"></div>
+        <div id="tr-meds-ev"></div>
+        <div id="tr-ns-wrap" class="tr-box" style="display:none;">
+          <div class="tr-yn-t">Abschwellendes Nasenspray: Anwendungstag</div>
+          <div class="tr-pills" id="tr-nsday" style="margin-top:6px;"></div>
+          <div id="tr-ns-warn" class="tr-yn-d" style="margin-top:6px;"></div>
+        </div>
+        <div class="tr-q">Wirkung bisher</div>
+        <div class="tr-pills" id="tr-effect"></div>
+        <div class="tr-q">Optional: Ruhemessung (5 Min. gesessen)</div>
+        <div class="input-grid-2">
+          <div><div class="tr-yn-d">SpO₂ (%) Pulsoximeter</div><input type="number" inputmode="numeric" min="70" max="100" id="tr-spo2" placeholder="z. B. 97" /></div>
+          <div><div class="tr-yn-d">Puls (/min)</div><input type="number" inputmode="numeric" min="35" max="200" id="tr-pulse" placeholder="z. B. 64" /></div>
+        </div>
+        <div style="margin-top:8px;"><div class="tr-yn-d">Atemzüge pro Minute (1 Min. zählen, nicht die Garmin-Nachtwerte)</div><input type="number" inputmode="numeric" min="5" max="60" id="tr-af" placeholder="z. B. 14" /></div>
+        <div id="tr-vitals-alert" class="tr-box" style="display:none;"></div>
+        <div class="tr-q">Alltag (Wohnung, Treppe)</div>
+        <div class="tr-pills" id="tr-daily"></div>
+        <div class="tr-q">Notiz</div>
+        <textarea id="tr-note" rows="2" placeholder="z. B. linkes Ohr beim Schnäuzen kurz zu"></textarea>
+      </div>
+
+      <!-- Auswertung -->
+      <div class="tr-kicker" style="margin:4px 2px 8px;">Auswertung (live)</div>
+      <div class="tr-result" id="tr-med"></div>
+      <div class="tr-result" id="tr-load"></div>
+
+      <!-- Export -->
+      <div class="card">
+        <div class="card-title">Für den Arzt &amp; für den GP-Chat</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="tr-copy-doc" style="width:100%;">Arzt-Briefing kopieren</button>
+          <button type="button" class="btn btn-sm" id="tr-copy-gp" style="width:100%;">Für GP-Chat kopieren</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="tr-print" style="width:100%;margin-top:8px;">Arzt-Briefing drucken / als PDF</button>
+        <div class="tr-pills" style="margin-top:12px;">
+          <button type="button" class="tr-pill on" id="tr-prev-doc">Vorschau Arzt-Briefing</button>
+          <button type="button" class="tr-pill" id="tr-prev-gp">Vorschau GP-Chat</button>
+        </div>
+        <pre class="tr-pre" id="tr-preview"></pre>
+      </div>
+
+      <!-- Laborwerte & Check-up -->
+      <div class="card" id="tr-lab-card">
+        <div class="card-title"><span>Laborwerte &amp; Check-up</span><span class="badge badge-cyan" id="tr-lab-count">0 Befunde</span></div>
+        <p class="tr-sub">Deine Blutwerte im Verlauf. Hilft, Einbrüche und Rückfälle einzuordnen (Eisen, Schilddrüse, Vitamin D), und geht kurz ins Arzt-Briefing. Werte außerhalb des Referenzbereichs sind markiert. Maßgeblich sind die Referenzwerte deines Labors.</p>
+        <div id="tr-lab-table"></div>
+        <div class="tr-q">Check-up-Spickzettel</div>
+        <div id="tr-lab-cheat" class="tr-box"></div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-sm btn-primary" id="tr-lab-copy" style="width:100%;">Spickzettel kopieren</button>
+          <button type="button" class="btn btn-sm" id="tr-lab-new" style="width:100%;">Neuer Befund</button>
+        </div>
+        <div id="tr-lab-form" style="display:none;margin-top:12px;">
+          <div class="tr-q" style="margin-top:0;">Datum des Befunds</div>
+          <input type="date" id="tr-lab-date" />
+          <div class="tr-yn-d" style="margin:8px 0;">Nur eintragen, was auf dem Befund steht. Leere Felder bleiben leer. Komma oder Punkt geht beides.</div>
+          <div id="tr-lab-inputs"></div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn btn-sm" id="tr-lab-cancel" style="width:100%;">Abbrechen</button>
+            <button type="button" class="btn btn-sm btn-green" id="tr-lab-save" style="width:100%;">Speichern</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" id="tr-lab-del" style="width:100%;margin-top:8px;display:none;">Diesen Befund löschen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Grundlage</div>
+        <div class="tr-src">
+          DEGAM-Leitlinien (Hausarztmedizin) und S3 Pneumonie, Stand der Inhalte geprüft am 19.12.2026:<br/>
+          • S3 Akuter und chronischer Husten, AWMF 053-013 (2021, Langfassung 2022)<br/>
+          • S3 Halsschmerzen, AWMF 053-010 (2020/2021, Überarbeitung war für 2025 geplant)<br/>
+          • S2k Rhinosinusitis, AWMF 017-049 / 053-012 (2017, Kapitel 2022; als abgelaufen markiert)<br/>
+          • DEGAM Ohrenschmerzen, AWMF 053-009 (ältere Leitlinie, Grundaussagen weiter üblich)<br/>
+          • S3 Ambulant erworbene Pneumonie, AWMF 020-020 (2021): CRB-65, Atemfrequenz ≥ 30<br/>
+          • Herz-Fragen (Herzmuskelentzündung nach Infekt): sportmedizinische Empfehlungen, nicht DEGAM<br/>
+          Fester Rahmen statt Diagnose: Der Arzt entscheidet, nicht die App.
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Fixed Bottom Navigation -->
@@ -2630,11 +2873,45 @@
         </svg>
         <span>Verlauf</span>
       </button>
+      <button type="button" class="nav-btn" data-tab="akut">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l9 4v6c0 5-3.8 9.3-9 10-5.2-.7-9-5-9-10V6l9-4z"/>
+          <path d="M12 8v6M9 11h6"/>
+        </svg>
+        <span>Akut</span>
+      </button>
     </div>
   </nav>
 
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Akut-Triage: Druckansicht & Zurücksetzen -->
+  <div id="tr-print-area">
+    <h1>Arzt-Briefing: Akuter Atemwegsinfekt</h1>
+    <div class="tr-print-meta" id="tr-print-date"></div>
+    <pre id="tr-print-text"></pre>
+  </div>
+  <div id="tr-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Triage zurücksetzen?</h3>
+      <p>Alle Eingaben der Akut-Triage werden geleert. Deine Temperatur-Normalwerte bleiben gespeichert.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm" id="tr-reset-cancel" style="width:100%;">Abbrechen</button>
+        <button type="button" class="btn btn-sm btn-danger" id="tr-reset-ok" style="width:100%;">Zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+  <div id="tr-lab-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Befund löschen?</h3>
+      <p>Der Laborbefund wird aus der App entfernt. Im letzten JSON-Backup bleibt er erhalten.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm" id="tr-lab-del-cancel" style="width:100%;">Abbrechen</button>
+        <button type="button" class="btn btn-sm btn-danger" id="tr-lab-del-ok" style="width:100%;">Löschen</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Custom Confirm Modal -->
   <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
@@ -2814,7 +3091,7 @@
 
       // Import: Tagesdaten (Array oder {eintraege}), Profil ({saeulen…} oder {profil}) oder beides
       function importData(text, filename) {
-        let newEntries = null, newProfile = null, tbCount = 0;
+        let newEntries = null, newProfile = null, tbCount = 0, triageImported = false;
         if (/\.csv$/i.test(filename) || !/^\s*[\[{]/.test(text)) {
           newEntries = parseCSV(text);
         } else {
@@ -2832,6 +3109,20 @@
             reloadTagebuch();
             tbCount = tb.length;
           }
+          if (parsed && parsed.akutTriage && typeof parsed.akutTriage === 'object') {
+            const at = parsed.akutTriage;
+            if (at.form && typeof at.form === 'object') localStorage.setItem('gp_triage_v1', JSON.stringify(at.form));
+            if (at.settings && typeof at.settings === 'object') localStorage.setItem('gp_triage_settings_v1', JSON.stringify(at.settings));
+            if (Array.isArray(at.labor)) {
+              let cur = [];
+              try { cur = JSON.parse(localStorage.getItem('gp_labor_v1')) || []; } catch (e) {}
+              const m = new Map(cur.map(x => [x.date, x]));
+              at.labor.filter(x => x && x.date && x.v).forEach(x => m.set(x.date, x));
+              localStorage.setItem('gp_labor_v1', JSON.stringify([...m.values()].sort((a, b) => a.date.localeCompare(b.date))));
+            }
+            window.dispatchEvent(new Event('gp-triage-reload'));
+            triageImported = true;
+          }
           if (isTb(parsed)) { /* nur Tagebuch */ }
           else if (Array.isArray(parsed)) newEntries = parsed;
           else {
@@ -2840,9 +3131,10 @@
             else if (isProfile(parsed)) newProfile = parsed;
           }
         }
-        if (!newEntries && !newProfile && !tbCount) throw new Error('Weder Tagesdaten, Profil noch Tagebuch erkannt');
+        if (!newEntries && !newProfile && !tbCount && !triageImported) throw new Error('Weder Tagesdaten, Profil noch Tagebuch erkannt');
         const msgs = [];
         if (tbCount) msgs.push(`${tbCount} Tagebuch-Einträge`);
+        if (triageImported) msgs.push('Akut-Triage');
         if (newProfile) { saveProfile(newProfile); msgs.push('Profil'); }
         if (newEntries) {
           const map = new Map(entries.map(e => [e.date, e]));
@@ -4346,7 +4638,9 @@
       function exportJSON() {
         let tagebuch = [];
         try { tagebuch = JSON.parse(localStorage.getItem(TB_KEY)) || []; } catch (e) {}
-        const out = { app: 'gp-ampel', version: 2, exportiert: getTodayISO(), profil: P.istBeispiel ? undefined : P, eintraege: entries, tagebuch };
+        let akutTriage;
+        try { akutTriage = { form: JSON.parse(localStorage.getItem('gp_triage_v1')) || undefined, settings: JSON.parse(localStorage.getItem('gp_triage_settings_v1')) || undefined, labor: JSON.parse(localStorage.getItem('gp_labor_v1')) || undefined };  } catch (e) {}
+        const out = { app: 'gp-ampel', version: 2, exportiert: getTodayISO(), profil: P.istBeispiel ? undefined : P, eintraege: entries, tagebuch, akutTriage };
         downloadFile(`gp-ampel-backup-${getTodayISO()}.json`, JSON.stringify(out, null, 2), 'application/json');
       }
 
@@ -4659,7 +4953,7 @@ self.addEventListener('fetch', e => {
       }
 
       // ---- Versionen & Updates ----
-      const APP_VERSION = '2.2.2';
+      const APP_VERSION = '2.3.1';
       let swReg = null;
       let waitingSW = null;
       function showUpdateBanner(worker) {
@@ -4719,6 +5013,629 @@ self.addEventListener('fetch', e => {
       loadCheckinForm(latestDate);
       document.getElementById('sp-date').value = getTodayISO();
       renderSportFields();
+    })();
+  </script>
+
+  <script>
+    /* ==================== AKUT-TRIAGE & ARZT-ANAMNESE ====================
+       Eigenständiges Modul. Liest und schreibt nur gp_triage_v1 / gp_triage_settings_v1.
+       Ampel, Check-in und Schonzeit-Logik bleiben unberührt. */
+    (function () {
+      'use strict';
+      const KEY = 'gp_triage_v1';
+      const KEY_SET = 'gp_triage_settings_v1';
+      const $ = id => document.getElementById(id);
+      if (!$('tab-akut')) return;
+
+      const DEFAULT_BASE = { oral: 36.6, axillaer: 34.8, ohr: 36.8, stirn: 36.5 };
+      const VERLAUF = [
+        ['deutlich_besser', 'Deutlich besser'], ['leicht_besser', 'Leicht besser'], ['unveraendert', 'Unverändert'],
+        ['schlechter', 'Schlechter'], ['double', 'Erst besser, jetzt wieder schlechter']
+      ];
+      const METHODE = [['oral', 'Mund'], ['axillaer', 'Achsel'], ['ohr', 'Ohr'], ['stirn', 'Stirn'], ['keine', 'Nicht gemessen']];
+      const FEVER_SIGNS = [['keine', 'Keine'], ['froesteln', 'Frösteln / Schüttelfrost'], ['schweiss', 'Hitzewallungen / Nachtschweiß']];
+      const RED = [
+        { id: 'atemnot', t: 'Atemnot', d: 'Schon in Ruhe oder beim Sprechen schwer Luft? Bläuliche Lippen?', s: 'Husten S3, Pneumonie S3' },
+        { id: 'brust', t: 'Brustschmerz', d: 'Stechend beim tiefen Einatmen, oder Druck/Enge auf der Brust?', s: 'Husten S3' },
+        { id: 'kreislauf', t: 'Kreislauf & Bewusstsein', d: 'Verwirrt, stark benommen, Kreislauf sackt weg, fühlt sich „schwer krank“ an?', s: 'Pneumonie S3 (CRB-65)' },
+        { id: 'hals', t: 'Hals & Schlucken', d: 'Extreme, meist einseitige Halsschmerzen, Kieferklemme, Speichel kann nicht geschluckt werden, kloßige Stimme oder pfeifendes Einatmen?', s: 'Halsschmerzen S3' },
+        { id: 'trinken', t: 'Trinken', d: 'Kaum noch Trinken möglich, kaum Urin (Austrocknung)?', s: 'Halsschmerzen S3' },
+        { id: 'kopf', t: 'Kopf & Augen', d: 'Plötzlich starker Kopfschmerz mit Nackensteife, Lidschwellung/Rötung ums Auge, Doppelbilder oder Sehstörung, Schwellung der Stirn?', s: 'Rhinosinusitis S2k' },
+        { id: 'ohr', t: 'Ohr', d: 'Schwellung/Rötung hinter dem Ohr (Ohr steht ab), Gesichtslähmung, plötzlicher Hörverlust oder Drehschwindel?', s: 'Ohrenschmerzen DEGAM' },
+        { id: 'blut', t: 'Blut im Auswurf', d: 'Wird Blut abgehustet?', s: 'Husten S3' }
+      ];
+      const YELLOW = [
+        { id: 'dauer', t: 'Dauer', d: 'Keine Besserung nach 7–10 Tagen, Halsschmerzen ohne Besserung nach 3–4 Tagen, oder Husten länger als 3 Wochen?', s: 'Rhinosinusitis S2k, Halsschmerzen S3, Husten S3' },
+        { id: 'ohr', t: 'Ohrenschmerzen', d: 'Starke, pochende Ohrenschmerzen über 48 Std. ohne Besserung, oder Flüssigkeit läuft aus dem Ohr?', s: 'Ohrenschmerzen DEGAM' },
+        { id: 'herz', t: 'Herz', d: 'Herzstolpern, Herzrasen in Ruhe, ungewohnt hoher Puls oder Luftnot schon bei leichter Belastung?', s: 'Sportmedizin (Herzmuskelentzündung)' },
+        { id: 'vorerkr', t: 'Vorerkrankungen', d: 'Asthma/COPD, Herzerkrankung, Immunschwäche, Kortison- oder Chemotherapie?', s: 'Husten S3, Halsschmerzen S3' }
+      ];
+      const CENTOR = [['fieber', 'Fieber > 38 °C'], ['lk', 'Geschwollene, druckschmerzhafte Halslymphknoten'], ['belag', 'Beläge auf den Mandeln'], ['kein_husten', 'Kein Husten']];
+      const SYMPTOMS = [
+        ['nase', 'Nase verstopft / Schnupfen'], ['stirn', 'Druck Stirn / Wangen / Zähne'], ['hals', 'Halsschmerzen / Schluckweh / Heiserkeit'],
+        ['muede', 'Abgeschlagenheit'], ['glieder', 'Gliederschmerzen'], ['kopf', 'Kopfschmerzen']
+      ];
+      const SEV = ['Nein', 'Leicht', 'Mittel', 'Stark'];
+      const COUGH = ['Keiner', 'Trockener Reizhusten', 'Mit Auswurf'];
+      const SECRETION = ['Klar', 'Weißlich', 'Gelb-grünlich'];
+      const EARS = ['Unauffällig', 'Druckgefühl', 'Schmerzen'];
+      const MEDS = [
+        ['ibu', 'Ibuprofen 200 mg'], ['emser_past', 'Emser Pastillen (ohne Menthol)'], ['meerwasser', 'Panthenol-Meerwasser-Nasenspray'],
+        ['abschwellend', 'Abschwellendes Nasenspray'], ['salbe', 'Emser / Bepanthen Nasensalbe'], ['gelomyrtol', 'GeloMyrtol forte'],
+        ['honig', 'Honig'], ['zink', 'Zinkorot 25 mg'], ['basis', 'Vigantol / Magnesium Verla']
+      ];
+      const EFFECT = ['Noch nichts eingesetzt', 'Hilft gut', 'Mäßig', 'Kaum Wirkung'];
+      const DAILY = ['Stabil', 'Erhöhter Puls / erschöpft', 'Bettlägerig'];
+
+      function fresh() {
+        return {
+          updated: '', start: '', verlauf: 'unveraendert', methode: 'oral', temp: '', feverSigns: ['keine'], feverDur: '1_3', antipyr: false,
+          red: {}, yellow: {}, centor: {}, sym: { nase: 'Nein', stirn: 'Nein', hals: 'Nein', muede: 'Nein', glieder: 'Nein', kopf: 'Nein' },
+          stirnBuecken: false, stirnEinseitig: false, caf: false, cough: 'Keiner', sec: 'Klar', ears: 'Unauffällig',
+          meds: [], nsDay: 1, effect: 'Noch nichts eingesetzt', spo2: '', pulse: '', af: '', daily: 'Stabil', note: ''
+        };
+      }
+      function load(key, def) {
+        try { const r = JSON.parse(localStorage.getItem(key)); if (r && typeof r === 'object') return r; } catch (e) {}
+        return def;
+      }
+      let S = Object.assign(fresh(), load(KEY, {}));
+      S.sym = Object.assign(fresh().sym, S.sym || {});
+      let SET = Object.assign({ base: { ...DEFAULT_BASE }, ue45: false }, load(KEY_SET, {}));
+      SET.base = Object.assign({ ...DEFAULT_BASE }, SET.base || {});
+      let preview = 'doc';
+
+      function save() {
+        S.updated = new Date().toISOString();
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      }
+      function saveSet() { try { localStorage.setItem(KEY_SET, JSON.stringify(SET)); } catch (e) {} }
+      function change() { save(); render(); }
+
+      // ---- Helfer ----
+      const num = v => { if (v === '' || v == null) return null; const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
+      const de = (n, d = 1) => n.toFixed(d).replace('.', ',');
+      const isoToDe = iso => iso ? iso.split('-').reverse().join('.') : '';
+      const todayDe = () => new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const lbl = (arr, id) => (arr.find(x => x[0] === id) || [id, id])[1];
+      function infektTag() {
+        if (!S.start) return null;
+        const a = new Date(S.start + 'T00:00:00'), b = new Date(); b.setHours(0, 0, 0, 0);
+        const d = Math.round((b - a) / 86400000);
+        return d < 0 || isNaN(d) ? null : d + 1;
+      }
+      function toast(msg) {
+        const el = $('toast'); if (!el) return;
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+      function copy(text, msg) {
+        const fallback = () => {
+          const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); toast(msg); } catch (e) { toast('Kopieren ging nicht – bitte in der Vorschau markieren.'); }
+          ta.remove();
+        };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(msg), fallback);
+        else fallback();
+      }
+
+      // ---- Auswertung ----
+      function evaluate() {
+        const measured = S.methode === 'keine' ? null : num(S.temp);
+        const base = S.methode === 'keine' ? null : num(SET.base[S.methode]);
+        const delta = measured != null && base != null ? Math.round((measured - base) * 10) / 10 : null;
+        const spo2 = num(S.spo2), pulse = num(S.pulse), af = num(S.af);
+        const feverSubj = S.feverSigns.some(x => x !== 'keine');
+        const elevated = (measured != null && measured >= 37.5) || (delta != null && delta >= 0.8) || feverSubj;
+        const fever385 = measured != null && measured > 38.5;
+
+        const red = RED.filter(r => S.red[r.id]).map(r => `${r.t}: ${r.d.replace(/\?$/, '')}`);
+        if (spo2 != null && spo2 <= 92) red.push(`Sauerstoffsättigung ${spo2} % (≤ 92 %)`);
+        if (af != null && af >= 30) red.push(`Atemfrequenz ${af}/min in Ruhe (≥ 30, CRB-65-Kriterium)`);
+
+        const auto = [];
+        if (S.verlauf === 'double') auto.push('Zweigipfliger Verlauf: erst besser, dann wieder schlechter');
+        if (fever385) auto.push(`Fieber > 38,5 °C (${de(measured)} °C)`);
+        if (delta != null && delta >= 1.5) auto.push(`Temperatur +${de(delta)} °C über persönlichem Normalwert`);
+        if (elevated && S.feverDur === 'gt_3') auto.push('Erhöhte Temperatur / Fieberzeichen länger als 3 Tage');
+        if (spo2 != null && spo2 > 92 && spo2 <= 94) auto.push(`Sauerstoffsättigung ${spo2} % (≤ 94 %)`);
+        if (pulse != null && pulse >= 100) auto.push(`Ruhepuls ${pulse}/min (≥ 100)`);
+        if (af != null && af > 20 && af < 30) auto.push(`Atemfrequenz ${af}/min in Ruhe (> 20)`);
+
+        const centorRaw = CENTOR.filter(c => S.centor[c[0]]).length;
+        const centor = Math.max(0, centorRaw - (SET.ue45 ? 1 : 0));
+        const sinus = [];
+        if (S.sec === 'Gelb-grünlich' && S.sym.nase !== 'Nein') sinus.push('verfärbtes Sekret');
+        if (S.sym.stirn === 'Stark' || (S.sym.stirn !== 'Nein' && S.stirnEinseitig)) sinus.push('starker / einseitiger Gesichtsschmerz');
+        if (fever385) sinus.push('Fieber > 38,5 °C');
+        if (S.verlauf === 'double') sinus.push('zweigipfliger Verlauf');
+
+        const manual = YELLOW.filter(y => S.yellow[y.id]).map(y => `${y.t}: ${y.d.replace(/\?$/, '')}`);
+        if (centor >= 3) manual.push(`Mandel-Check: ${centor} von 4 Punkten`);
+        if (sinus.length >= 3) manual.push(`Nebenhöhlen: ${sinus.length} Zeichen für bakterielle Beteiligung (${sinus.join(', ')})`);
+        const yellow = auto.concat(manual);
+        const level = red.length ? 'ROT' : yellow.length ? 'GELB' : 'GRÜN';
+        const anySym = Object.values(S.sym).some(v => v !== 'Nein');
+        const load = level !== 'GRÜN' || anySym || S.cough !== 'Keiner' || S.ears !== 'Unauffällig' ||
+          (delta != null && delta >= 0.5) || feverSubj || S.antipyr || S.daily !== 'Stabil';
+        return { measured, base, delta, spo2, pulse, af, feverSubj, elevated, red, auto, yellow, centor, centorRaw, sinus, level, load };
+      }
+
+      // ---- Fragen an die Praxis (passend zum Befund) ----
+      function questions(ev) {
+        const q = [];
+        q.push('Einordnung: Viral und unkompliziert, oder Hinweise auf eine bakterielle bzw. tiefere Beteiligung (Nebenhöhlen, Bronchien/Lunge, Ohr, Mandeln)?');
+        if (ev.centor >= 3 || S.sym.hals === 'Stark') q.push('Hals: Ist ein Rachenabstrich / Schnelltest sinnvoll? Falls Antibiotikum: sofort oder als Reserve-Rezept, wenn es in 3–5 Tagen nicht besser ist?');
+        if (ev.sinus.length >= 2 || S.sym.stirn !== 'Nein') q.push('Nebenhöhlen: Spricht etwas für eine bakterielle Sinusitis? Ist ein CRP-Wert sinnvoll? Wie lange darf ich abschwellendes Nasenspray nehmen?');
+        if (S.cough !== 'Keiner' && (ev.elevated || ev.pulse >= 100 || ev.af > 20 || S.red.brust || S.red.atemnot)) q.push('Lunge: Bitte abhören. Gibt es Hinweise auf eine Lungenentzündung, braucht es ein Röntgenbild oder einen CRP-Wert?');
+        if (S.ears !== 'Unauffällig') q.push('Ohr: Bitte ins Ohr schauen. Trommelfell entzündet oder nur Belüftungsstörung? Fliegen/Tauchen/Druck vermeiden?');
+        if (S.yellow.herz || (ev.pulse != null && ev.pulse >= 100)) q.push('Herz: Braucht es ein EKG (ggf. Troponin) vor dem Wiedereinstieg in den Sport?');
+        q.push('Falls ein Antibiotikum vorgeschlagen wird: Wofür genau, wie lange, und was passiert, wenn ich abwarte?');
+        q.push('Schonung: Wie lange Schonung im Alltag, ab wann Spaziergänge, und welches Zeichen zeigt mir, dass Sport wieder vertretbar ist? Ab wann soll ich wiederkommen?');
+        return q;
+      }
+
+      // ---- Texte ----
+      function symLines() {
+        const out = [];
+        SYMPTOMS.forEach(([id, l]) => {
+          const v = S.sym[id]; if (v === 'Nein') return;
+          let x = '';
+          if (id === 'stirn') x = [S.stirnBuecken && 'stärker beim Vorbeugen', S.stirnEinseitig && 'einseitig betont'].filter(Boolean).join(', ');
+          if (id === 'kopf' && S.caf) x = 'Koffein abrupt auf 0 mg';
+          out.push(`${l}: ${v}${x ? ` (${x})` : ''}`);
+        });
+        return out;
+      }
+      function tempLine(ev) {
+        if (S.methode === 'keine') return 'Nicht gemessen';
+        if (ev.measured == null) return `${lbl(METHODE, S.methode)} (kein Wert)`;
+        const sign = ev.delta > 0 ? '+' : '';
+        return `${de(ev.measured)} °C (${lbl(METHODE, S.methode)}, Normalwert ${ev.base != null ? de(ev.base) : '–'} °C, ${sign}${ev.delta != null ? de(ev.delta) : '–'} °C)`;
+      }
+      function medsText() {
+        return S.meds.map(id => id === 'abschwellend' ? `${lbl(MEDS, id)} (Tag ${S.nsDay >= 8 ? '8+' : S.nsDay})` : lbl(MEDS, id));
+      }
+      function vitalsText(ev) {
+        const p = [];
+        if (ev.spo2 != null) p.push(`SpO₂ ${ev.spo2} %`);
+        if (ev.pulse != null) p.push(`Puls ${ev.pulse}/min`);
+        if (ev.af != null) p.push(`Atemfrequenz ${ev.af}/min`);
+        return p.join(', ');
+      }
+      function gpText(ev) {
+        const tag = infektTag(), L = [];
+        L.push(`GP Akut-Triage (${todayDe()})`);
+        L.push(`• Medizinisch: ${ev.level} | Belastung: ${ev.load ? 'ROT (Infekt-Override)' : 'keine Infektzeichen erfasst'}`);
+        L.push(`• Verlauf: ${tag ? `Tag ${tag} seit ${isoToDe(S.start)}` : 'Beginn nicht angegeben'}, ${lbl(VERLAUF, S.verlauf)}`);
+        L.push(`• Temperatur: ${tempLine(ev)}${ev.elevated ? `, seit ${S.feverDur === 'gt_3' ? '> 3' : '1–3'} Tagen` : ''}`);
+        const fs = S.feverSigns.filter(x => x !== 'keine').map(x => lbl(FEVER_SIGNS, x));
+        if (fs.length) L.push(`• Fieberzeichen: ${fs.join(', ')}`);
+        if (S.antipyr) L.push('• Schmerzmittel/Fiebersenker heute: ja (Werte gedämpft)');
+        if (ev.red.length) L.push(`• Red Flags: ${ev.red.join(' | ')}`);
+        if (ev.yellow.length) L.push(`• Hausarzt-Gründe: ${ev.yellow.join(' | ')}`);
+        const sy = symLines();
+        if (S.cough !== 'Keiner') sy.push(`Husten: ${S.cough}`);
+        if (S.sym.nase !== 'Nein' || S.cough === 'Mit Auswurf') sy.push(`Sekret: ${S.sec}`);
+        if (S.ears !== 'Unauffällig') sy.push(`Ohren: ${S.ears}`);
+        L.push(`• Symptome: ${sy.length ? sy.join('; ') : 'keine'}`);
+        L.push(`• Mittel: ${S.meds.length ? medsText().join(', ') : 'keine'} (Wirkung: ${S.effect})`);
+        const v = vitalsText(ev); if (v) L.push(`• Ruhewerte: ${v}`);
+        L.push(`• Alltag: ${S.daily}`);
+        if (S.note.trim()) L.push(`• Notiz: ${S.note.trim()}`);
+        return L.join('\n');
+      }
+      function docText(ev) {
+        const tag = infektTag(), L = [];
+        L.push('ARZT-BRIEFING: AKUTER ATEMWEGSINFEKT');
+        L.push(`Datum: ${todayDe()} | Selbsteinschätzung: ${ev.level === 'GRÜN' ? 'GRÜN (Selbstbehandlung)' : ev.level}`);
+        L.push('');
+        L.push('1. BEGINN & VERLAUF');
+        L.push(`• Beginn: ${S.start ? `${isoToDe(S.start)} (Tag ${tag ?? '–'})` : 'nicht angegeben'}`);
+        L.push(`• Verlauf seit gestern: ${lbl(VERLAUF, S.verlauf)}`);
+        if (ev.red.length) L.push(`• Warnzeichen: ${ev.red.join('; ')}`);
+        if (ev.yellow.length) L.push(`• Gründe für die Vorstellung: ${ev.yellow.join('; ')}`);
+        L.push('');
+        L.push('2. BESCHWERDEN & MESSWERTE');
+        L.push(`• Temperatur: ${tempLine(ev)}`);
+        const fs = S.feverSigns.filter(x => x !== 'keine').map(x => lbl(FEVER_SIGNS, x));
+        if (fs.length) L.push(`• Fieberzeichen: ${fs.join(', ')}`);
+        if (ev.elevated) L.push(`• Erhöht seit: ${S.feverDur === 'gt_3' ? 'mehr als 3 Tagen' : '1–3 Tagen'}`);
+        L.push(`• Fiebersenker/Schmerzmittel heute: ${S.antipyr ? 'ja' : 'nein'}`);
+        const sy = symLines();
+        L.push(`• Beschwerden: ${sy.length ? sy.join('; ') : 'keine angegeben'}`);
+        L.push(`• Husten: ${S.cough}${S.sym.nase !== 'Nein' || S.cough === 'Mit Auswurf' ? ` | Sekret/Auswurf: ${S.sec}` : ''}`);
+        L.push(`• Ohren: ${S.ears}`);
+        if (ev.centorRaw > 0) L.push(`• Centor (selbst erhoben): ${ev.centor}/4${SET.ue45 ? ' (Alter > 45 berücksichtigt)' : ''}`);
+        const v = vitalsText(ev); if (v) L.push(`• Ruhewerte: ${v}`);
+        L.push(`• Alltag (Wohnung/Treppe): ${S.daily}`);
+        const risks = [S.yellow.vorerkr && 'relevante Vorerkrankung angegeben', S.yellow.herz && 'Herzbeschwerden angegeben'].filter(Boolean);
+        L.push(`• Hintergrund: Ausdauersportler, früher Rückfälle nach zu frühem Wiedereinstieg${risks.length ? '; ' + risks.join('; ') : ''}`);
+        if (S.note.trim()) L.push(`• Notiz: ${S.note.trim()}`);
+        L.push('');
+        L.push('3. BISHERIGE MASSNAHMEN');
+        L.push(`• Mittel: ${S.meds.length ? medsText().join(', ') : 'bisher keine'}`);
+        L.push(`• Wirkung: ${S.effect}`);
+        L.push('');
+        L.push('4. MEINE FRAGEN');
+        questions(ev).forEach((q, i) => L.push(`${i + 1}. ${q}`));
+        labBriefLines().forEach(x => L.push(x));
+        return L.join('\n');
+      }
+
+      // ---- Rendering ----
+      function pills(id, opts, cur, onPick, onCls) {
+        const el = $(id); el.innerHTML = '';
+        opts.forEach(o => {
+          const [val, text, cls] = Array.isArray(o) ? o : [o, o];
+          const b = document.createElement('button');
+          b.type = 'button';
+          const on = Array.isArray(cur) ? cur.includes(val) : cur === val;
+          b.className = 'tr-pill' + (on ? ' ' + (cls || onCls || 'on') : '');
+          b.textContent = text;
+          b.addEventListener('click', () => onPick(val));
+          el.appendChild(b);
+        });
+      }
+      function ynRows(id, items, map, yesCls) {
+        const el = $(id); el.innerHTML = '';
+        items.forEach(it => {
+          const row = document.createElement('div'); row.className = 'tr-yn';
+          const txt = document.createElement('div');
+          txt.innerHTML = `<div class="tr-yn-t"></div><div class="tr-yn-d"></div><div class="tr-yn-src"></div>`;
+          txt.children[0].textContent = it.t; txt.children[1].textContent = it.d; txt.children[2].textContent = it.s;
+          const pw = document.createElement('div'); pw.className = 'tr-pills'; pw.id = `${id}-${it.id}`;
+          row.appendChild(txt); row.appendChild(pw); el.appendChild(row);
+          pills(pw.id, [['n', 'Nein', 'on-dark'], ['y', 'Ja', yesCls]], map[it.id] ? 'y' : 'n', v => { map[it.id] = v === 'y'; change(); });
+        });
+      }
+      function box(el, cls, html) { el.className = 'tr-box ' + cls; el.innerHTML = html; el.style.display = ''; }
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+      function render() {
+        const ev = evaluate();
+        const tag = infektTag();
+        $('tr-tag-badge').style.display = tag ? '' : 'none';
+        $('tr-tag-badge').textContent = tag ? `Tag ${tag}` : '';
+        $('tr-updated').textContent = S.updated ? `Zuletzt geändert: ${new Date(S.updated).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : 'Noch nichts erfasst';
+
+        pills('tr-verlauf', VERLAUF.map(([v, t]) => [v, t, v === 'double' ? 'on-yellow' : 'on']), S.verlauf, v => { S.verlauf = v; change(); });
+        pills('tr-methode', METHODE, S.methode, v => { S.methode = v; if (v !== 'keine') $('tr-base').value = SET.base[v]; change(); });
+        $('tr-temp-wrap').style.display = S.methode === 'keine' ? 'none' : '';
+        if (S.methode !== 'keine') {
+          $('tr-base-lbl').textContent = `(${lbl(METHODE, S.methode)})`;
+          const d = $('tr-delta');
+          if (ev.delta != null) {
+            const sign = ev.delta > 0 ? '+' : '';
+            const t = `${sign}${de(ev.delta)} °C gegenüber deinem Normalwert`;
+            if (ev.delta >= 1.5 || ev.measured > 38.5) box(d, 'red', `${t} · Hausarzt-Grund`);
+            else if (ev.delta >= 0.8 || ev.measured >= 37.5) box(d, 'yellow', `${t} · erhöht`);
+            else box(d, '', `${t} · unauffällig`);
+          } else d.style.display = 'none';
+        }
+        pills('tr-feversigns', FEVER_SIGNS, S.feverSigns, v => {
+          if (v === 'keine') S.feverSigns = ['keine'];
+          else {
+            let n = S.feverSigns.filter(x => x !== 'keine');
+            n = n.includes(v) ? n.filter(x => x !== v) : n.concat(v);
+            S.feverSigns = n.length ? n : ['keine'];
+          }
+          change();
+        });
+        $('tr-feverdur-wrap').style.display = ev.elevated ? '' : 'none';
+        pills('tr-feverdur', [['1_3', '1–3 Tage'], ['gt_3', 'Mehr als 3 Tage', 'on-yellow']], S.feverDur, v => { S.feverDur = v; change(); });
+        pills('tr-antipyr', [['n', 'Nein'], ['y', 'Ja', 'on-yellow']], S.antipyr ? 'y' : 'n', v => { S.antipyr = v === 'y'; change(); });
+        $('tr-antipyr-warn').style.display = S.antipyr ? '' : 'none';
+
+        ynRows('tr-red', RED, S.red, 'on-red');
+        const ay = $('tr-autoyellow');
+        if (ev.auto.length) box(ay, 'yellow', `<strong>Automatisch erkannt:</strong><ul>${ev.auto.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`);
+        else ay.style.display = 'none';
+        ynRows('tr-yellow', YELLOW, S.yellow, 'on-yellow');
+        pills('tr-centor', CENTOR.map(([v, t]) => [v, t, 'on-yellow']), CENTOR.filter(c => S.centor[c[0]]).map(c => c[0]), v => { S.centor[v] = !S.centor[v]; change(); });
+        $('tr-centor-badge').textContent = `${ev.centor} / 4`;
+        $('tr-centor-badge').className = 'badge ' + (ev.centor >= 3 ? 'badge-yellow' : 'badge-cyan');
+        $('tr-ue45').checked = !!SET.ue45;
+
+        // Symptome
+        const sm = $('tr-symptoms'); sm.innerHTML = '';
+        SYMPTOMS.forEach(([id, l]) => {
+          const w = document.createElement('div'); w.style.marginBottom = '10px';
+          const h = document.createElement('div'); h.className = 'tr-q'; h.style.marginTop = '0'; h.textContent = l; w.appendChild(h);
+          const p = document.createElement('div'); p.className = 'tr-pills grid4'; p.id = `tr-sym-${id}`; w.appendChild(p);
+          sm.appendChild(w);
+          pills(p.id, [['Nein', 'Nein', 'on-dark'], ['Leicht', 'Leicht', 'on-green'], ['Mittel', 'Mittel', 'on-yellow'], ['Stark', 'Stark', 'on-red']], S.sym[id], v => {
+            S.sym[id] = v;
+            if (id === 'stirn' && v === 'Nein') { S.stirnBuecken = false; S.stirnEinseitig = false; }
+            if (id === 'kopf' && v === 'Nein') S.caf = false;
+            change();
+          });
+          if (id === 'stirn' && S.sym.stirn !== 'Nein') {
+            [['stirnBuecken', 'Druck wird beim Vorbeugen stärker'], ['stirnEinseitig', 'Schmerz deutlich einseitig']].forEach(([k, t]) => {
+              const c = document.createElement('label'); c.className = 'tr-check';
+              c.innerHTML = `<input type="checkbox" ${S[k] ? 'checked' : ''} /> <span></span>`;
+              c.querySelector('span').textContent = t;
+              c.querySelector('input').addEventListener('change', e => { S[k] = e.target.checked; change(); });
+              w.appendChild(c);
+            });
+          }
+        });
+        $('tr-caf-wrap').style.display = S.sym.kopf !== 'Nein' ? '' : 'none';
+        pills('tr-caf', [['n', 'Nein'], ['y', 'Ja', 'on-yellow']], S.caf ? 'y' : 'n', v => { S.caf = v === 'y'; change(); });
+        pills('tr-cough', COUGH, S.cough, v => { S.cough = v; change(); });
+        $('tr-sec-wrap').style.display = S.sym.nase !== 'Nein' || S.cough === 'Mit Auswurf' ? '' : 'none';
+        pills('tr-sec', SECRETION, S.sec, v => { S.sec = v; change(); });
+        pills('tr-ears', EARS, S.ears, v => { S.ears = v; change(); });
+
+        // Mittel
+        pills('tr-meds', MEDS, S.meds, v => { S.meds = S.meds.includes(v) ? S.meds.filter(x => x !== v) : S.meds.concat(v); change(); });
+        $('tr-ns-wrap').style.display = S.meds.includes('abschwellend') ? '' : 'none';
+        pills('tr-nsday', [1, 2, 3, 4, 5, 6, 7, 8].map(d => [d, d === 8 ? '8+' : String(d), d >= 7 ? 'on-red' : d >= 5 ? 'on-yellow' : 'on']), S.nsDay, v => { S.nsDay = v; change(); });
+        $('tr-ns-warn').textContent = S.nsDay >= 7 ? 'Grenze erreicht: Abschwellende Sprays nicht länger als etwa 7 Tage am Stück. Absetzen, auf Meerwasser/Nasensalbe wechseln oder ärztlich besprechen.'
+          : S.nsDay >= 5 ? 'Bald Grenze: Abschwellende Sprays nur etwa 5–7 Tage am Stück, dann absetzen.' : 'Bis etwa 7 Tage am Stück unproblematisch.';
+        pills('tr-effect', EFFECT, S.effect, v => { S.effect = v; change(); });
+        const va = $('tr-vitals-alert'), vr = [], vy = [];
+        if (ev.spo2 != null) { if (ev.spo2 <= 92) vr.push(`SpO₂ ${ev.spo2} % ist zu niedrig.`); else if (ev.spo2 <= 94) vy.push(`SpO₂ ${ev.spo2} % ist auffällig. In Ruhe mit warmen Fingern nachmessen.`); }
+        if (ev.af != null) { if (ev.af >= 30) vr.push(`${ev.af} Atemzüge/min in Ruhe sind deutlich zu viel.`); else if (ev.af > 20) vy.push(`${ev.af} Atemzüge/min in Ruhe sind erhöht (normal 12–20).`); }
+        if (ev.pulse != null && ev.pulse >= 100) vy.push(`Ruhepuls ${ev.pulse}/min ist für dich sehr hoch.`);
+        if (vr.length) box(va, 'red', vr.concat(vy).map(esc).join('<br/>') + '<br/><strong>Ergibt ROT.</strong>');
+        else if (vy.length) box(va, 'yellow', vy.map(esc).join('<br/>') + '<br/><strong>Ergibt GELB.</strong>');
+        else va.style.display = 'none';
+        pills('tr-daily', DAILY.map((d, i) => [d, d, i === 0 ? 'on-green' : i === 1 ? 'on-yellow' : 'on-red']), S.daily, v => { S.daily = v; change(); });
+
+        renderResult(ev);
+        renderMedsEv();
+        renderLab();
+        const t = preview === 'doc' ? docText(ev) : gpText(ev);
+        $('tr-preview').textContent = t;
+        $('tr-print-text').textContent = docText(ev);
+        $('tr-print-date').textContent = `Erstellt am ${todayDe()} mit der GP-Ampel (Selbstauskunft des Patienten)`;
+        $('tr-prev-doc').className = 'tr-pill' + (preview === 'doc' ? ' on' : '');
+        $('tr-prev-gp').className = 'tr-pill' + (preview === 'gp' ? ' on' : '');
+      }
+
+      function renderResult(ev) {
+        const m = $('tr-med');
+        const list = arr => `<ul style="margin:6px 0 0;padding-left:18px;font-size:0.82rem;">${arr.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
+        if (ev.level === 'ROT') {
+          m.className = 'tr-result red';
+          m.innerHTML = `<div class="tr-result-top"><div class="tr-kicker">Medizinisch</div><span class="badge badge-red">ROT</span></div>
+            <h3>Heute noch ärztlich abklären</h3>
+            <p>Nicht abwarten. Hausarzt anrufen, außerhalb der Sprechzeiten <strong>116 117</strong>. Bei akuter Atemnot, Brustschmerz, Verwirrtheit oder Kreislaufproblemen sofort <strong>112</strong>.</p>${list(ev.red)}${ev.yellow.length ? `<p style="margin-top:8px;">Außerdem:</p>${list(ev.yellow)}` : ''}`;
+        } else if (ev.level === 'GELB') {
+          m.className = 'tr-result yellow';
+          m.innerHTML = `<div class="tr-result-top"><div class="tr-kicker">Medizinisch</div><span class="badge badge-yellow">GELB</span></div>
+            <h3>Hausarzt-Termin in 24–48 Std.</h3>
+            <p>Termin vereinbaren, gern mit telefonischer Ersteinschätzung. Bis dahin Schonung, Temperatur und Verlauf festhalten. Wird es deutlich schlechter oder kommt ein Warnzeichen dazu, gilt ROT.</p>${list(ev.yellow)}`;
+        } else {
+          const r = [];
+          if (S.sym.hals !== 'Nein') r.push('<strong>Hals:</strong> Lutschpastillen, warme Getränke; bei stärkeren Schmerzen Ibuprofen (empfohlen in der Leitlinie). Ohne Besserung nach 3–4 Tagen: zum Arzt.');
+          if (S.sym.nase !== 'Nein' || S.sym.stirn !== 'Nein') r.push('<strong>Nase / Nebenhöhlen:</strong> Meerwasserspray, Nasensalbe, GeloMyrtol forte möglich. Abschwellendes Spray nur kurz (bis etwa 7 Tage). Meist nach 7–10 Tagen deutlich besser.');
+          if (S.cough !== 'Keiner') r.push('<strong>Husten:</strong> Viel trinken, Honig bei Reizhusten. Akuter Husten dauert oft 2–3 Wochen; Antibiotika helfen bei viraler Bronchitis nicht.');
+          if (S.ears !== 'Unauffällig') r.push('<strong>Ohr:</strong> Schmerzmittel und 24–48 Std. abwarten. Abschwellendes Spray kann die Nase freimachen, gegen eine Mittelohrentzündung ist es nicht belegt. Keine Ohrentropfen ohne Blick ins Ohr.');
+          if (S.sym.kopf !== 'Nein' && S.caf) r.push('<strong>Kopf:</strong> Könnte auch Koffeinentzug sein. Eine kleine Menge Tee am Vormittag hilft beim Unterscheiden.');
+          if (!r.length) r.push('Viel trinken, Schlaf priorisieren. Bei neuen oder stärkeren Beschwerden erneut ausfüllen.');
+          m.className = 'tr-result green';
+          m.innerHTML = `<div class="tr-result-top"><div class="tr-kicker">Medizinisch</div><span class="badge badge-green">GRÜN</span></div>
+            <h3>Selbstbehandlung reicht derzeit</h3>
+            <p>Keine Warnzeichen, kein Hausarzt-Grund erfasst. Neu ausfüllen, wenn sich etwas ändert.</p>
+            <div style="font-size:0.82rem;line-height:1.5;">${r.map(x => `<p style="margin:6px 0 0;">• ${x}</p>`).join('')}</div>`;
+        }
+        const l = $('tr-load');
+        if (ev.load) {
+          l.className = 'tr-result red';
+          l.innerHTML = `<div class="tr-result-top"><div class="tr-kicker">Belastung</div><span class="badge badge-red">ROT</span></div>
+            <h3>Kein Sport, Schonung</h3><p>Auch bei medizinisch GRÜN: kein Training, keine 4-km-Runde, keine Sauna. Schmerzmittel ändern daran nichts. Die Schonzeit und den Wiedereinstieg regelt wie gewohnt die Ampel (Check-in mit Symptomen).</p>`;
+        } else {
+          l.className = 'tr-result cyan';
+          l.innerHTML = `<div class="tr-result-top"><div class="tr-kicker">Belastung</div><span class="badge badge-cyan">AMPEL</span></div>
+            <h3>Keine Infektzeichen erfasst</h3><p>Ob und wie viel Belastung geht, entscheidet die Ampel mit Nachtwerten und Gehtest, nicht das Gefühl von heute.</p>`;
+        }
+      }
+
+      // ---- Leitlinien-Einordnung der Mittel ----
+      const MED_EV = {
+        ibu: ['ok', 'empfohlen', 'Halsschmerzen S3: NSAR wie Ibuprofen sollen angeboten werden; hilft auch bei Ohr- und Gesichtsschmerz'],
+        emser_past: ['mid', 'kann man nehmen', 'Lutschtabletten lindern, ein Nutzen gegen den Infekt selbst ist nicht belegt'],
+        meerwasser: ['mid', 'kann man nehmen', 'Salzlösung für die Nase: harmlos, lindert, Effekt klein'],
+        abschwellend: ['mid', 'kurz erlaubt', 'Rhinosinusitis S2k: lindert die verstopfte Nase, nur wenige Tage (bis etwa 7)'],
+        salbe: ['mid', 'kann man nehmen', 'pflegt die gereizte Nase, keine Leitlinien-Aussage'],
+        gelomyrtol: ['mid', 'kann man nehmen', 'Pflanzliches Mittel: in der Rhinosinusitis-Leitlinie als Option, Nutzen eher gering belegt'],
+        honig: ['mid', 'kann man nehmen', 'Hausmittel bei Reizhusten, schwach belegt, harmlos'],
+        zink: ['no', 'kein Nutzen belegt', 'DEGAM empfiehlt Zink nicht zur Behandlung; 2 Std. Abstand zu Magnesium, nur kurz'],
+        basis: ['no', 'kein Infekt-Mittel', 'Vitamin D und Magnesium sind Basis-Ergänzung, sie behandeln den Infekt nicht']
+      };
+      function renderMedsEv() {
+        const el = $('tr-meds-ev');
+        if (!S.meds.length) { el.innerHTML = ''; return; }
+        el.innerHTML = S.meds.map(id => {
+          const e = MED_EV[id]; if (!e) return '';
+          return `<div class="tr-ev"><b>${esc(lbl(MEDS, id))}:</b> <span class="${e[0]}">${esc(e[1])}</span> · ${esc(e[2])}</div>`;
+        }).join('');
+      }
+
+      // ---- Laborwerte ----
+      const KEY_LAB = 'gp_labor_v1';
+      const LAB = [
+        ['Blutbild & Entzündung'],
+        ['leu', 'Leukozyten', 'G/l', 3.5, 9.8], ['ery', 'Erythrozyten', 'T/l', 4.5, 5.9], ['hb', 'Hämoglobin', 'g/dl', 13.5, 17.5],
+        ['hk', 'Hämatokrit', 'l/l', 0.40, 0.53], ['mcv', 'MCV', 'fl', 83, 103], ['mch', 'MCH', 'pg', 28, 33], ['mchc', 'MCHC', 'g/dl', 33, 36],
+        ['thr', 'Thrombozyten', 'G/l', 140, 360], ['crp', 'CRP', 'mg/l', null, 5],
+        ['Eisen, Schilddrüse, Vitamine'],
+        ['ferritin', 'Ferritin', 'µg/l', 30, 400], ['tsh', 'TSH basal', 'mU/l', 0.27, 4.2], ['vitd', '25-OH-Vitamin D', 'ng/ml', 30, 100],
+        ['b12', 'Vitamin B12', 'pg/ml', 200, 900],
+        ['Zucker & Stoffwechsel'],
+        ['hba1c', 'HbA1c', '%', null, 5.6], ['glu', 'Glukose (nüchtern)', 'mg/dl', 70, 100], ['hs', 'Harnsäure', 'mg/dl', 3.6, 7.0],
+        ['Leber & Niere'],
+        ['got', 'GOT (AST)', 'U/l', null, 50], ['gpt', 'GPT (ALT)', 'U/l', null, 50], ['ggt', 'GGT', 'U/l', null, 60], ['ap', 'Alk. Phosphatase', 'U/l', 40, 130],
+        ['bili', 'Bilirubin', 'mg/dl', null, 1.1], ['crea', 'Kreatinin', 'mg/dl', 0.67, 1.17], ['hst', 'Harnstoff', 'mg/dl', null, 50],
+        ['k', 'Kalium', 'mmol/l', 3.5, 5.6], ['na', 'Natrium', 'mmol/l', 135, 155],
+        ['Blutfette'],
+        ['chol', 'Cholesterin', 'mg/dl', null, 200], ['hdl', 'HDL', 'mg/dl', 40, null], ['ldl', 'LDL', 'mg/dl', null, 160], ['tg', 'Triglyceride', 'mg/dl', null, 150]
+      ];
+      const PARAMS = LAB.filter(x => x.length > 1);
+      const CHECKUP_WANT = ['ferritin', 'crp', 'tsh', 'vitd', 'b12', 'hba1c'];
+      function loadLab() {
+        try { const a = JSON.parse(localStorage.getItem(KEY_LAB)); if (Array.isArray(a)) return a.filter(x => x && x.date && x.v); } catch (e) {}
+        return [];
+      }
+      let LABS = loadLab();
+      let labEdit = null;
+      function saveLab() {
+        LABS.sort((a, b) => a.date.localeCompare(b.date));
+        try { localStorage.setItem(KEY_LAB, JSON.stringify(LABS)); } catch (e) {}
+      }
+      const fmtLab = v => String(v).replace('.', ',');
+      function flag(p, v) {
+        if (v == null) return '';
+        if (p[3] != null && v < p[3]) return 'lo';
+        if (p[4] != null && v > p[4]) return 'hi';
+        return '';
+      }
+      const refTxt = p => p[3] != null && p[4] != null ? `${fmtLab(p[3])}–${fmtLab(p[4])}` : p[3] != null ? `> ${fmtLab(p[3])}` : `< ${fmtLab(p[4])}`;
+      function labAbnormal(b) {
+        return PARAMS.filter(p => b.v[p[0]] != null && flag(p, b.v[p[0]])).map(p => `${p[1]} ${fmtLab(b.v[p[0]])} ${p[2]} (${flag(p, b.v[p[0]]) === 'hi' ? 'hoch' : 'niedrig'}, Ref. ${refTxt(p)})`);
+      }
+      function cheatItems() {
+        const last = LABS[LABS.length - 1];
+        const have = k => LABS.some(b => b.v[k] != null);
+        const items = [];
+        items.push(last ? `Neuestes Blutbild aus der Praxis anfordern (mein letzter eigener Befund ist vom ${isoToDe(last.date)}).` : 'Neuestes Blutbild aus der Praxis anfordern.');
+        items.push(`Zusätzlich ansprechen: Ferritin (immer zusammen mit CRP), TSH, 25-OH-Vitamin D, Vitamin B12, HbA1c.${CHECKUP_WANT.filter(k => !have(k)).length ? ' Bisher nie gemessen: ' + CHECKUP_WANT.filter(k => !have(k)).map(k => PARAMS.find(p => p[0] === k)[1]).join(', ') + '.' : ''}`);
+        const prev = [];
+        PARAMS.forEach(p => {
+          const hits = LABS.filter(b => b.v[p[0]] != null && flag(p, b.v[p[0]]));
+          if (hits.length) prev.push(`${p[1]} ${hits.map(b => `${fmtLab(b.v[p[0]])} (${b.date.slice(0, 4)})`).join(', ')}`);
+        });
+        const gpt = LABS.filter(b => b.v.gpt != null && b.v.gpt >= 45 && b.v.gpt <= 50);
+        if (gpt.length) prev.push(`GPT knapp unter der Grenze: ${gpt.map(b => `${fmtLab(b.v.gpt)} (${b.date.slice(0, 4)})`).join(', ')}`);
+        if (prev.length) items.push(`Früher auffällig, bitte mit kontrollieren: ${prev.join('; ')}.`);
+        items.push('Anlass: wiederkehrende Einbrüche und Rückfälle nach Infekten bzw. zu frühem Wiedereinstieg (Ruhepuls, HFV und Body Battery belegen das). Gibt es eine Ursache, etwa Eisenmangel, Schilddrüse oder Vitamin-D-Mangel?');
+        items.push('Ist ein Ruhe-EKG sinnvoll, weil ich nach Infekten wieder ins Ausdauertraining einsteige?');
+        items.push('Zur Abnahme: nüchtern, mindestens 2 Wochen nach Infekt-Ende (sonst sind CRP, Ferritin, Leukozyten und Thrombozyten verfälscht), 48 Std. vorher kein hartes Training (verfälscht Leberwerte und Harnstoff).');
+        return items;
+      }
+      function cheatText() {
+        return 'CHECK-UP & URSACHENKLÄRUNG: MEIN SPICKZETTEL\n' + cheatItems().map((x, i) => `${i + 1}. ${x}`).join('\n');
+      }
+      function labBriefLines() {
+        if (!LABS.length) return [];
+        const last = LABS[LABS.length - 1], ab = labAbnormal(last);
+        const L = ['', '5. LETZTE EIGENE LABORWERTE'];
+        L.push(`• Befund vom ${isoToDe(last.date)}: ${ab.length ? 'auffällig ' + ab.join('; ') : 'alle eingetragenen Werte im Referenzbereich'}`);
+        const nie = CHECKUP_WANT.filter(k => !LABS.some(b => b.v[k] != null)).map(k => PARAMS.find(p => p[0] === k)[1]);
+        if (nie.length) L.push(`• Noch nie bestimmt: ${nie.join(', ')}`);
+        return L;
+      }
+      function renderLab() {
+        $('tr-lab-count').textContent = `${LABS.length} ${LABS.length === 1 ? 'Befund' : 'Befunde'}`;
+        const t = $('tr-lab-table');
+        if (!LABS.length) t.innerHTML = '<div class="tr-yn-d">Noch keine Befunde. Über „Neuer Befund“ eintragen oder ein Labor-Backup importieren (Ampel-Tab → Import).</div>';
+        else {
+          const cols = LABS.slice(-4);
+          let h = '<div class="tr-lab-wrap"><table class="tr-lab"><thead><tr><th>Wert</th>' +
+            cols.map(b => `<th><button type="button" data-lab="${esc(b.date)}">${esc(isoToDe(b.date).slice(0, 6) + b.date.slice(2, 4))}</button></th>`).join('') + '<th>Ref.</th></tr></thead><tbody>';
+          let grp = null;
+          LAB.forEach(p => {
+            if (p.length === 1) { grp = p[0]; return; }
+            if (!cols.some(b => b.v[p[0]] != null) && !CHECKUP_WANT.includes(p[0])) return;
+            if (grp) { h += `<tr class="grp"><td colspan="${cols.length + 2}">${esc(grp)}</td></tr>`; grp = null; }
+            h += `<tr><td>${esc(p[1])} <span class="tr-lab-unit">${esc(p[2])}</span></td>` +
+              cols.map(b => { const v = b.v[p[0]]; const f = flag(p, v); return `<td class="${f}">${v == null ? '–' : esc(fmtLab(v)) + (f === 'hi' ? ' ↑' : f === 'lo' ? ' ↓' : '')}</td>`; }).join('') +
+              `<td class="tr-lab-unit">${esc(refTxt(p))}</td></tr>`;
+          });
+          h += '</tbody></table></div><div class="tr-yn-d" style="margin-top:6px;">Datum antippen zum Bearbeiten.</div>';
+          t.innerHTML = h;
+          t.querySelectorAll('[data-lab]').forEach(b => b.addEventListener('click', () => openLabForm(b.dataset.lab)));
+        }
+        $('tr-lab-cheat').innerHTML = '<ol style="margin:0;padding-left:18px;">' + cheatItems().map(x => `<li style="margin-bottom:4px;">${esc(x)}</li>`).join('') + '</ol>';
+      }
+      function openLabForm(date) {
+        labEdit = date || null;
+        const b = date ? LABS.find(x => x.date === date) : null;
+        $('tr-lab-date').value = b ? b.date : isoDay(new Date());
+        const w = $('tr-lab-inputs'); let h = '';
+        LAB.forEach(p => {
+          if (p.length === 1) { h += `${h ? '</div>' : ''}<div class="tr-q">${esc(p[0])}</div><div class="tr-lab-in">`; return; }
+          const v = b && b.v[p[0]] != null ? fmtLab(b.v[p[0]]) : '';
+          h += `<div><label>${esc(p[1])} (${esc(p[2])})</label><input type="text" inputmode="decimal" data-k="${p[0]}" value="${esc(v)}" /></div>`;
+        });
+        w.innerHTML = h + '</div>';
+        $('tr-lab-del').style.display = b ? '' : 'none';
+        $('tr-lab-form').style.display = '';
+        $('tr-lab-date').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      $('tr-lab-new').addEventListener('click', () => openLabForm(null));
+      $('tr-lab-cancel').addEventListener('click', () => { $('tr-lab-form').style.display = 'none'; });
+      $('tr-lab-save').addEventListener('click', () => {
+        const date = $('tr-lab-date').value;
+        if (!date) { toast('Bitte ein Datum eintragen.'); return; }
+        const v = {};
+        $('tr-lab-inputs').querySelectorAll('input[data-k]').forEach(i => { const n = num(i.value); if (n != null) v[i.dataset.k] = n; });
+        if (!Object.keys(v).length) { toast('Bitte mindestens einen Wert eintragen.'); return; }
+        LABS = LABS.filter(x => x.date !== date && x.date !== labEdit);
+        LABS.push({ date, v });
+        saveLab(); $('tr-lab-form').style.display = 'none'; render(); toast('Befund gespeichert');
+      });
+      $('tr-lab-del').addEventListener('click', () => $('tr-lab-modal').classList.add('open'));
+      $('tr-lab-del-cancel').addEventListener('click', () => $('tr-lab-modal').classList.remove('open'));
+      $('tr-lab-del-ok').addEventListener('click', () => {
+        LABS = LABS.filter(x => x.date !== labEdit); saveLab();
+        $('tr-lab-modal').classList.remove('open'); $('tr-lab-form').style.display = 'none'; render(); toast('Befund gelöscht');
+      });
+      $('tr-lab-copy').addEventListener('click', () => copy(cheatText(), 'Spickzettel kopiert'));
+      window.addEventListener('gp-triage-reload', () => { LABS = loadLab(); render(); });
+
+      // ---- Events ----
+      function setStart(v) { S.start = v; $('tr-start').value = v; change(); }
+      $('tr-start').addEventListener('change', e => { S.start = e.target.value; change(); });
+      $('tr-start-today').addEventListener('click', () => setStart(isoDay(new Date())));
+      $('tr-start-yest').addEventListener('click', () => { const d = new Date(); d.setDate(d.getDate() - 1); setStart(isoDay(d)); });
+      $('tr-start-clear').addEventListener('click', () => setStart(''));
+      $('tr-temp').addEventListener('input', e => { S.temp = e.target.value; change(); });
+      $('tr-base').addEventListener('input', e => {
+        const v = num(e.target.value);
+        if (v != null && S.methode !== 'keine') { SET.base[S.methode] = v; saveSet(); render(); }
+      });
+      [['tr-spo2', 'spo2'], ['tr-pulse', 'pulse'], ['tr-af', 'af']].forEach(([id, k]) => $(id).addEventListener('input', e => { S[k] = e.target.value; change(); }));
+      $('tr-note').addEventListener('input', e => { S.note = e.target.value; save(); render(); });
+      $('tr-ue45').addEventListener('change', e => { SET.ue45 = e.target.checked; saveSet(); render(); });
+      $('tr-prev-doc').addEventListener('click', () => { preview = 'doc'; render(); });
+      $('tr-prev-gp').addEventListener('click', () => { preview = 'gp'; render(); });
+      $('tr-copy-doc').addEventListener('click', () => copy(docText(evaluate()), 'Arzt-Briefing kopiert'));
+      $('tr-copy-gp').addEventListener('click', () => copy(gpText(evaluate()), 'Für GP-Chat kopiert'));
+      $('tr-print').addEventListener('click', () => {
+        render();
+        document.body.classList.add('tr-printing');
+        const done = () => { document.body.classList.remove('tr-printing'); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done);
+        window.print();
+        setTimeout(done, 1500);
+      });
+      $('tr-reset-open').addEventListener('click', () => $('tr-modal').classList.add('open'));
+      $('tr-reset-cancel').addEventListener('click', () => $('tr-modal').classList.remove('open'));
+      $('tr-reset-ok').addEventListener('click', () => {
+        S = fresh(); try { localStorage.removeItem(KEY); } catch (e) {}
+        fillInputs(); $('tr-modal').classList.remove('open'); render(); toast('Triage zurückgesetzt');
+      });
+      function fillInputs() {
+        $('tr-start').value = S.start || '';
+        $('tr-temp').value = S.temp || '';
+        $('tr-base').value = S.methode !== 'keine' ? SET.base[S.methode] : '';
+        $('tr-spo2').value = S.spo2 || ''; $('tr-pulse').value = S.pulse || ''; $('tr-af').value = S.af || '';
+        $('tr-note').value = S.note || '';
+      }
+      // Nach Import (Backup) neu laden
+      window.addEventListener('gp-triage-reload', () => {
+        S = Object.assign(fresh(), load(KEY, {})); S.sym = Object.assign(fresh().sym, S.sym || {});
+        SET = Object.assign({ base: { ...DEFAULT_BASE }, ue45: false }, load(KEY_SET, {}));
+        SET.base = Object.assign({ ...DEFAULT_BASE }, SET.base || {});
+        fillInputs(); render();
+      });
+      fillInputs();
+      render();
     })();
   </script>
 </body>
